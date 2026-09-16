@@ -381,7 +381,11 @@ async def sdi_produsen_entri(ctx: Context, wilayah_id: int, nilai: list[dict[str
         rencana = {"wilayah": {k: w.get(k) for k in ("id", "nama", "level_label", "parent_id")}, "cocok": cocok, "tak_cocok": tak_cocok, "dilewati": dilewati,
                    "formula_dihitung_ulang": [{"id": r[0], "nama": r[1]} for r in formula_rows], "baris_tersedia": len(rows)}
         if cek_saja or not cocok:
-            return {"ok": bool(cocok), "cek_saja": True, **rencana, "daftar_data": [{"id": r[0], "nama": r[1], "nilai": r[2], "type": r[4]} for r in rows][:200]}
+            out = {"ok": bool(cocok), "cek_saja": True, **rencana, "daftar_data": [{"id": r[0], "nama": r[1], "nilai": r[2], "type": r[4]} for r in rows][:200]}
+            if not cocok:
+                out["error"] = "TIDAK_COCOK"
+                out["message"] = "tidak ada baris daftar data yang cocok dengan id/nama yang diberikan — lihat tak_cocok dan daftar_data (nama harus persis atau substring unik)"
+            return out
         out = await CLIENT.call(s, "POST", f"{APP}/produsendata", json_body={"cmd": "save", "data": {"id": int(wilayah_id), "data": payload_rows}})
         return {"ok": out["ok"], **rencana, "balasan": out.get("result"), "http_status": out["http_status"]}
     except Exception as e:  # noqa: BLE001
