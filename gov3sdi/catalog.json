@@ -1,0 +1,7009 @@
+{
+ "_generated_from": "/home/wibisono/Documents/projects/sdi/aplikasi/sdi-staging",
+ "app": "sdi",
+ "mvc": {
+  "analisis": {
+   "auth": "public",
+   "auth_scope": "ctor",
+   "cmds": {}
+  },
+  "apidata": {
+   "auth": "public",
+   "auth_scope": "none",
+   "cmds": {
+    "getPuskesmas": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "apispatial": {
+   "auth": "public",
+   "auth_scope": "none",
+   "cmds": {
+    "getMap": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "filename"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "getLayerStunting": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "color",
+      "nama"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "getLayerPuskesmas": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "filename",
+      "id"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    }
+   }
+  },
+  "daftardata": {
+   "auth": "admin",
+   "auth_scope": "index",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "resetSearch": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "search": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "keyword",
+      "search_jenis",
+      "search_referensi",
+      "search_type"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "nama"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id",
+      "nama"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "save": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getListEditWebgrid": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "xlsAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "xlsPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    }
+   ]
+  },
+  "dashboard": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "dataPerTahun": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "dataSemuaTahun": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "jumlahDaftarDataChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "jumlahDaftarDataOpdChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "jumlahDaftarDataStatusChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "jumlahDaftarDataKecChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "jumlahDaftarDataStatusKecChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table2": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDataDetail": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "type",
+      "value"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDaftarData": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDatasetKecamatan": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDatasetKelurahan": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "id",
+      "kec_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "dashboardcollecting": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "jumlahDaftarDataChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "jumlahDaftarDataOpdChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "jumlahDaftarDataKecChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDataDetail": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "type",
+      "value"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDaftarData": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDatasetKecamatan": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDatasetKelurahan": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "id",
+      "kec_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "dashboardplanning": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {}
+  },
+  "dashboardpublished": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "dataPerTahun": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "dataSemuaTahun": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "dashboardsecre": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {}
+  },
+  "dashboardverval": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "jumlahDaftarDataStatusChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "jumlahDaftarDataStatusKecChart": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table2": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDataDetail": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "type",
+      "value"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "datadelete": {
+   "auth": "webmaster",
+   "auth_scope": "ctor",
+   "cmds": {
+    "resetSearch": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "search": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "keyword",
+      "search_jenis",
+      "search_referensi",
+      "search_type"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "rollbackData": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "xlsAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "xlsPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    }
+   }
+  },
+  "datamember": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "setTag": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "unSetTag": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getTags": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "id",
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table2": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "dataset": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "resetSearch": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "search": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "keyword",
+      "search_referensi",
+      "search_type"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDetail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDetailKelurahan": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "id",
+      "wilayah_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "downloadFileXls": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "downloadFileCsv": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "opd_id",
+     "label": "Organisasi Perangkat Daerah",
+     "type": "gov2component",
+     "required": "true"
+    },
+    {
+     "name": "daftar_data_id",
+     "label": "Nama Data",
+     "type": "gov2component",
+     "required": "true",
+     "placeholder": "Masukan Nama Data"
+    },
+    {
+     "name": "nilai",
+     "label": "Nilai",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Nilai"
+    },
+    {
+     "name": "periode",
+     "label": "Periode",
+     "required": "true",
+     "placeholder": "Masukan Periode"
+    },
+    {
+     "name": "jenis",
+     "label": "Jenis",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "statistik": "Statistik",
+      "spasial": "Spasial"
+     }
+    },
+    {
+     "name": "type",
+     "label": "Type",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "angka": "Angka",
+      "formula": "Formula"
+     }
+    }
+   ]
+  },
+  "dcat": {
+   "auth": "public",
+   "auth_scope": "ctor",
+   "cmds": {
+    "resetSearch": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "search": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterOptions": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "catalog": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "datajson": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "dataset": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "data": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "csv": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "xlsx": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    }
+   }
+  },
+  "document": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "ewalidata": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "push": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "disable": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "id",
+      "notes"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "ewalidata_ref_dssd": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "status"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "sync": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "copy": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "end",
+      "start"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "forumdata": {
+   "auth": "guest",
+   "auth_scope": "ctor",
+   "cmds": {}
+  },
+  "importxls": {
+   "auth": "public",
+   "auth_scope": "none",
+   "cmds": {
+    "importDataPuskesmas": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "importDataDesa": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "importDataStunting": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "importData": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "index": {
+   "auth": "public",
+   "auth_scope": "index",
+   "cmds": {
+    "breadcrumb": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getMenus": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "portal": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [
+      "children",
+      "id"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "konteks": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getListConfig": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "downloadFileKml": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "downloadFileXls": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "downloadFileCsv": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "getTemplate": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "loadConfig": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "name"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "setYear": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": true
+    },
+    "bulk": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "interopdata": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDataWebgrid": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "save": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "meta_data_id",
+     "label": "Meta Data",
+     "type": "gov2component",
+     "required": "true",
+     "placeholder": "Masukan Meta Data"
+    },
+    {
+     "name": "protocol",
+     "label": "Protocol",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "http": "Http",
+      "ftp": "Ftp",
+      "soap": "Soap"
+     }
+    },
+    {
+     "name": "data_endpoint",
+     "label": "Data Endpoint",
+     "required": "true",
+     "placeholder": "Masukan Data Endpoint"
+    },
+    {
+     "name": "authtentication",
+     "label": "Authtentication",
+     "type": "checkbox"
+    },
+    {
+     "name": "authorization_endpoint",
+     "label": "Authtentication Endpoint",
+     "required": "true",
+     "placeholder": "Masukan Authtentication Endpoint"
+    },
+    {
+     "name": "format",
+     "label": "Format",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "csv": "Csv",
+      "json": "Json",
+      "xml": "Xml"
+     }
+    },
+    {
+     "name": "size",
+     "label": "Size",
+     "required": "true",
+     "placeholder": "Masukan Size"
+    }
+   ]
+  },
+  "klasifikasidata": {
+   "auth": "admin",
+   "auth_scope": "index",
+   "cmds": {
+    "breadcrumb": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "nama"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "keterangan",
+      "nama_klasifikasi"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id",
+      "keterangan",
+      "nama_klasifikasi"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "nama_klasifikasi",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "keterangan",
+     "label": "Keterangan",
+     "type": "textarea",
+     "placeholder": "Masukan Keterangan"
+    }
+   ]
+  },
+  "koderef": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "breadcrumb": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "deskripsi_referensi",
+      "kode",
+      "referensi_arsitektur"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "deskripsi_referensi",
+      "id",
+      "kode",
+      "level",
+      "parent_id",
+      "referensi_arsitektur"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "kode",
+     "label": "Kode",
+     "required": "true",
+     "placeholder": "Masukan Kode"
+    },
+    {
+     "name": "referensi_arsitektur",
+     "label": "Referensi Arsitektur",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Referensi Arsitektur"
+    },
+    {
+     "name": "deskripsi_referensi",
+     "label": "Deskripsi Referensi",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Deskripsi Referensi"
+    },
+    {
+     "name": "level",
+     "label": "Level",
+     "type": "hidden",
+     "options": {
+      "1": "arsitektur",
+      "2": "referensi",
+      "3": "taksonomi"
+     },
+     "placeholder": "Level"
+    }
+   ]
+  },
+  "member": {
+   "auth": "public",
+   "auth_scope": "none",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "children": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "metadata": {
+   "auth": "admin",
+   "auth_scope": "index",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "resetSearch": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "search": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "keyword",
+      "search_jenis",
+      "search_referensi",
+      "search_type",
+      "search_urusan"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "cara_hitung",
+      "data_formula_id",
+      "deskripsi",
+      "formula",
+      "jadwal_rilis",
+      "jenis",
+      "jenis_spasial",
+      "kata_kunci",
+      "kodeindikator",
+      "kontak_email",
+      "kontak_nama",
+      "lisensi",
+      "nama",
+      "opd_id",
+      "periode",
+      "pertumbuhan_id",
+      "prioritas",
+      "referensi_id",
+      "satuan_id",
+      "sifat_data_id",
+      "tanggal_terbit",
+      "type",
+      "urusan_id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "cara_hitung",
+      "data_formula_id",
+      "deskripsi",
+      "formula",
+      "id",
+      "jadwal_rilis",
+      "jenis",
+      "jenis_spasial",
+      "kata_kunci",
+      "kodeindikator",
+      "kontak_email",
+      "kontak_nama",
+      "lisensi",
+      "nama",
+      "opd_id",
+      "periode",
+      "pertumbuhan_id",
+      "prioritas",
+      "referensi_id",
+      "satuan_id",
+      "sifat_data_id",
+      "tanggal_terbit",
+      "type",
+      "urusan_id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDaftarData": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getListCreateWebgrid": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getListEditWebgrid": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "save": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDataSpasialPoint": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDataSpasial": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDataStatistik": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "saveSpasialKombinasi": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "id",
+      "row"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "saveSpasialLingkaran": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "id",
+      "radius",
+      "row",
+      "statistikId"
+     ],
+     "get": [],
+     "data": [
+      "id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "saveSpasialTematikKelurahan": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "id",
+      "row",
+      "statistikId"
+     ],
+     "get": [],
+     "data": [
+      "id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "saveSpasialTematikKecamatan": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "id",
+      "row",
+      "statistikId"
+     ],
+     "get": [],
+     "data": [
+      "id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "bulk": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getUrusanKategori": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "opd_id",
+     "label": "Produsen Data",
+     "type": "gov2component",
+     "required": "true"
+    },
+    {
+     "name": "kodeindikator",
+     "label": "Kode Indikator",
+     "placeholder": "Masukan Kode Indikator"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "jenis",
+     "label": "Jenis",
+     "type": "gov2component",
+     "required": "true"
+    },
+    {
+     "name": "jenis_spasial",
+     "type": "gov2component"
+    },
+    {
+     "name": "referensi_id",
+     "label": "Referensi",
+     "type": "gov2component",
+     "placeholder": "Referensi"
+    },
+    {
+     "name": "sifat_data_id",
+     "label": "Sifat Data",
+     "type": "gov2component",
+     "required": "true"
+    },
+    {
+     "name": "satuan_id",
+     "label": "Satuan",
+     "type": "gov2component"
+    },
+    {
+     "name": "type",
+     "label": "Type",
+     "type": "gov2component",
+     "required": "true"
+    },
+    {
+     "name": "pertumbuhan_id",
+     "type": "gov2component"
+    },
+    {
+     "name": "data_formula_id",
+     "type": "gov2component"
+    },
+    {
+     "name": "formula",
+     "type": "gov2component"
+    },
+    {
+     "name": "prioritas",
+     "label": "Prioritas",
+     "type": "checkbox"
+    },
+    {
+     "name": "cara_hitung",
+     "label": "Cara Hitung",
+     "type": "textarea",
+     "placeholder": "Masukan Cara Hitung"
+    },
+    {
+     "name": "deskripsi",
+     "label": "Deskripsi (DCAT description)",
+     "type": "textarea",
+     "placeholder": "Uraian dataset untuk publik; kosong = definisi standar data / nama"
+    },
+    {
+     "name": "kata_kunci",
+     "label": "Kata Kunci (DCAT keyword, pisahkan koma)",
+     "placeholder": "contoh: pendidikan, sekolah, murid"
+    },
+    {
+     "name": "lisensi",
+     "label": "Lisensi (DCAT license)",
+     "type": "select",
+     "options": {
+      "CC-BY-4.0": "CC BY 4.0 - Creative Commons Attribution",
+      "CC-BY-SA-4.0": "CC BY-SA 4.0 - Creative Commons Attribution-ShareAlike",
+      "CC0-1.0": "CC0 1.0 - domain publik",
+      "ODbL-1.0": "ODbL 1.0 - Open Database License"
+     }
+    },
+    {
+     "name": "kontak_nama",
+     "label": "Kontak (DCAT contactPoint: nama/unit)",
+     "placeholder": "kosong = kontak katalog (xml/dcat.xml)"
+    },
+    {
+     "name": "kontak_email",
+     "label": "Kontak (email)",
+     "placeholder": "kosong = email katalog (xml/dcat.xml)"
+    },
+    {
+     "name": "tanggal_terbit",
+     "label": "Tanggal Terbit (DCAT issued)",
+     "type": "date"
+    },
+    {
+     "name": "urusan_id",
+     "label": "Urusan",
+     "type": "gov2component"
+    },
+    {
+     "name": "periode",
+     "label": "Periode",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "10 tahunan": "10 Tahunan",
+      "5 tahunan": "5 Tahunan",
+      "3 tahunan": "3 Tahunan",
+      "tahunan": "Tahunan",
+      "semesteran": "Semesteran",
+      "caturwulanan": "Caturwulanan",
+      "triwulanan": "Triwulanan",
+      "bulanan": "Bulanan",
+      "mingguan": "Mingguan",
+      "harian": "Harian"
+     }
+    },
+    {
+     "name": "jadwal_rilis",
+     "label": "Jadwal Rilis",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Januari": "Januari",
+      "Februari": "Februari",
+      "Maret": "Maret",
+      "April": "April",
+      "Mei": "Mei",
+      "Juni": "Juni",
+      "Juli": "Juli",
+      "Agustus": "Agustus",
+      "September": "September",
+      "Oktober": "Oktober",
+      "November": "November",
+      "Desember": "Desember"
+     }
+    }
+   ]
+  },
+  "opd": {
+   "auth": "webmaster",
+   "auth_scope": "index",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "breadcrumb": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "kode",
+      "nama",
+      "portal",
+      "tahun"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id",
+      "kode",
+      "level",
+      "nama",
+      "parent_id",
+      "portal",
+      "tahun"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getOpd": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "bulk": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "kode",
+     "label": "Kode",
+     "required": "true",
+     "placeholder": "Masukan Kode"
+    },
+    {
+     "name": "portal",
+     "label": "Portal",
+     "required": "true",
+     "placeholder": "Masukan Portal"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "tahun",
+     "label": "Tahun",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Tahun"
+    },
+    {
+     "name": "level",
+     "label": "Level",
+     "type": "hidden",
+     "options": {
+      "1": "eselon1",
+      "2": "eselon2"
+     },
+     "placeholder": "Level"
+    }
+   ]
+  },
+  "opdmember": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "setTag": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "unSetTag": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getTags": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "id",
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "p3kebnba": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id",
+      "kabupaten",
+      "kec_id",
+      "kecamatan",
+      "kel_id",
+      "kelurahan",
+      "provinsi",
+      "wilayah_id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "save": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getWilayahWebgrid": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "individu_id",
+     "label": "ID Individu",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan ID Individu"
+    },
+    {
+     "name": "kode_dagri",
+     "label": "Kode Kemdagri",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Kode Kemdagri"
+    },
+    {
+     "name": "desil_kesejahteraan",
+     "label": "Desil Kesejahteraan",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Desil Kesejahteraan"
+    },
+    {
+     "name": "persentil",
+     "label": "Persentil",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Persentil"
+    },
+    {
+     "name": "prioritas_verval",
+     "label": "Prioritas Verval",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Normal": "Normal",
+      "NIK Duplikat": "NIK Duplikat"
+     }
+    },
+    {
+     "name": "pemutakhiran",
+     "label": "Tahun Pemutakhiran",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Tahun Pemutakhiran"
+    },
+    {
+     "name": "padan_dukcapil",
+     "label": "Padan Dukcapil",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Padan": "Padan",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "nik",
+     "label": "NIK",
+     "required": "true",
+     "placeholder": "Masukan NIK"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "tgl_lahir",
+     "label": "Tanggal Lahir",
+     "type": "date",
+     "required": "true",
+     "placeholder": "Masukan Tanggal Lahir"
+    },
+    {
+     "name": "jenis_kelamin",
+     "label": "Jenis Kelamin",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Laki - Laki": "Laki - Laki",
+      "Perempuan": "Perempuan"
+     }
+    },
+    {
+     "name": "alamat",
+     "label": "Alamat",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Alamat"
+    },
+    {
+     "name": "hubungan_kk",
+     "label": "Hubungan KK",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Anak": "Anak",
+      "Kepala Keluarga": "Kepala Keluarga",
+      "Istri/Suami": "Istri/Suami"
+     }
+    },
+    {
+     "name": "status_kawin",
+     "label": "Status Kawin",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Kawin": "Kawin",
+      "Belum Kawin": "Belum Kawin",
+      "Cerai Mati": "Cerai Mati"
+     }
+    },
+    {
+     "name": "pekerjaan",
+     "label": "Pekerjaan",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Tidak/Belum Bekerja": "Tidak/Belum Bekerja",
+      "Wiraswasta": "Wiraswasta",
+      "Pekerja Lepas": "Pekerja Lepas",
+      "Pegawai Swasta": "Pegawai Swasta",
+      "Petani": "Petani",
+      "Pedagang": "Pedagang",
+      "Pensiunan": "Pensiunan",
+      "Nelayan": "Nelayan",
+      "PNS/TNI/Polri": "PNS/TNI/Polri"
+     }
+    },
+    {
+     "name": "status_pekerjaan",
+     "label": "Status Pekerjaan",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Kosong": "Kosong",
+      "Pekerja Bebas": "Pekerja Bebas",
+      "Buruh/Karyawan/Pegawai": "Buruh/Karyawan/Pegawai",
+      "Berusaha Sendiri": "Berusaha Sendiri",
+      "Berusaha dibantu Buruh Tetap/Dibayar": "Berusaha dibantu Buruh Tetap/Dibayar",
+      "Pekerja Keluarga/Tidak Dibayar": "Pekerja Keluarga/Tidak Dibayar"
+     }
+    },
+    {
+     "name": "pendidikan",
+     "label": "Pendidikan",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Tidak/Belum Sekolah": "Tidak/Belum Sekolah",
+      "Masih SD/Sederajat": "Masih SD/Sederajat",
+      "Tamat SD/Sederajat": "Tamat SD/Sederajat",
+      "Masih SLTP/Sederajat": "Masih SLTP/Sederajat",
+      "Tamat SLTP/Sederajat": "Tamat SLTP/Sederajat",
+      "Masih SLTA/Sederajat": "Masih SLTA/Sederajat",
+      "Tamat SLTA/Sederajat": "Tamat SLTA/Sederajat"
+     }
+    },
+    {
+     "name": "usia",
+     "label": "Usia",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Usia"
+    },
+    {
+     "name": "kelompok_usia",
+     "label": "Kelompok Usia",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Kelompok Usia"
+    },
+    {
+     "name": "bpnt",
+     "label": "Penerima BPNT",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "bpum",
+     "label": "Penerima BPUM",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "bst",
+     "label": "Penerima BST",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "pkh",
+     "label": "Penerima PKH",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "sembako",
+     "label": "Penerima Sembako",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "prakerja",
+     "label": "Penerima Prakerja",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "kur",
+     "label": "Penerima KUR",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    }
+   ]
+  },
+  "p3kekeluarga": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id",
+      "kabupaten",
+      "kec_id",
+      "kecamatan",
+      "kel_id",
+      "kelurahan",
+      "provinsi",
+      "wilayah_id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "save": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getWilayahWebgrid": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "kode_dagri",
+     "label": "Kode Kemdagri",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Kode Kemdagri"
+    },
+    {
+     "name": "desil_kesejahteraan",
+     "label": "Desil Kesejahteraan",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Desil Kesejahteraan"
+    },
+    {
+     "name": "persentil",
+     "label": "Persentil",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Persentil"
+    },
+    {
+     "name": "prioritas_verval",
+     "label": "Prioritas Verval",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Normal": "Normal",
+      "NIK Duplikat": "NIK Duplikat"
+     }
+    },
+    {
+     "name": "pemutakhiran",
+     "label": "Tahun Pemutakhiran",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Tahun Pemutakhiran"
+    },
+    {
+     "name": "nik",
+     "label": "NIK",
+     "required": "true",
+     "placeholder": "Masukan NIK"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "nik_padan_kemdagri",
+     "label": "NIK KK Padan Kemdagri",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Padan": "Padan",
+      "Tidak Padan": "Tidak Padan"
+     }
+    },
+    {
+     "name": "tgl_lahir",
+     "label": "Tanggal Lahir",
+     "type": "date",
+     "required": "true",
+     "placeholder": "Masukan Tanggal Lahir"
+    },
+    {
+     "name": "jenis_kelamin",
+     "label": "Jenis Kelamin",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Laki - Laki": "Laki - Laki",
+      "Perempuan": "Perempuan"
+     }
+    },
+    {
+     "name": "alamat",
+     "label": "Alamat",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Alamat"
+    },
+    {
+     "name": "status_kawin",
+     "label": "Status Kawin",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Kawin": "Kawin",
+      "Belum Kawin": "Belum Kawin",
+      "Cerai Mati": "Cerai Mati"
+     }
+    },
+    {
+     "name": "pekerjaan",
+     "label": "Pekerjaan",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Tidak/Belum Bekerja": "Tidak/Belum Bekerja",
+      "Wiraswasta": "Wiraswasta",
+      "Pekerja Lepas": "Pekerja Lepas",
+      "Pegawai Swasta": "Pegawai Swasta",
+      "Petani": "Petani",
+      "Pedagang": "Pedagang",
+      "Pensiunan": "Pensiunan",
+      "Nelayan": "Nelayan",
+      "PNS/TNI/Polri": "PNS/TNI/Polri"
+     }
+    },
+    {
+     "name": "status_pekerjaan",
+     "label": "Status Pekerjaan",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Kosong": "Kosong",
+      "Pekerja Bebas": "Pekerja Bebas",
+      "Buruh/Karyawan/Pegawai": "Buruh/Karyawan/Pegawai",
+      "Berusaha Sendiri": "Berusaha Sendiri",
+      "Berusaha dibantu Buruh Tetap/Dibayar": "Berusaha dibantu Buruh Tetap/Dibayar",
+      "Pekerja Keluarga/Tidak Dibayar": "Pekerja Keluarga/Tidak Dibayar"
+     }
+    },
+    {
+     "name": "pendidikan",
+     "label": "Pendidikan",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Tidak/Belum Sekolah": "Tidak/Belum Sekolah",
+      "Masih SD/Sederajat": "Masih SD/Sederajat",
+      "Tamat SD/Sederajat": "Tamat SD/Sederajat",
+      "Masih SLTP/Sederajat": "Masih SLTP/Sederajat",
+      "Tamat SLTP/Sederajat": "Tamat SLTP/Sederajat",
+      "Masih SLTA/Sederajat": "Masih SLTA/Sederajat",
+      "Tamat SLTA/Sederajat": "Tamat SLTA/Sederajat"
+     }
+    },
+    {
+     "name": "kepemilikan_rumah",
+     "label": "Kepemilikan Rumah",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Milik Sendiri": "Milik Sendiri",
+      "Bebas Sewa/Menumpang": "Bebas Sewa/Menumpang",
+      "Kontrak/Sewa": "Kontrak/Sewa",
+      "Dinas": "Dinas",
+      "Lainnya": "Lainnya"
+     }
+    },
+    {
+     "name": "memiliki_simpanan",
+     "label": "Memiliki Simpanan Uang/Perhiasan/Ternak/Lainnya",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "jenis_atap",
+     "label": "Jenis Atap",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Asbes/Seng": "Asbes/Seng",
+      "Kayu/Sirap": "Kayu/Sirap",
+      "Genteng": "Genteng",
+      "Beton": "Beton",
+      "Lainnya": "Lainnya"
+     }
+    },
+    {
+     "name": "kualitas_atap",
+     "label": "Kualitas Atap",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Kosong": "Kosong",
+      "Bagus/Kualitas Tinggi": "Bagus/Kualitas Tinggi",
+      "Jelek/Kualitas Rendah": "Jelek/Kualitas Rendah"
+     }
+    },
+    {
+     "name": "jenis_dinding",
+     "label": "Jenis Dinding",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Lainnya": "Lainnya",
+      "Kayu/Papan": "Kayu/Papan",
+      "Seng": "Seng",
+      "Tembok": "Tembok"
+     }
+    },
+    {
+     "name": "kualitas_dinding",
+     "label": "Kualitas Dinding",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Kosong": "Kosong",
+      "Bagus/Kualitas Tinggi": "Bagus/Kualitas Tinggi",
+      "Jelek/Kualitas Rendah": "Jelek/Kualitas Rendah"
+     }
+    },
+    {
+     "name": "jenis_lantai",
+     "label": "Jenis Lantai",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Kayu/Papan": "Kayu/Papan",
+      "Semen": "Semen",
+      "Keramik/Granit/Marmer/Ubin/Tegel/Teraso": "Keramik/Granit/Marmer/Ubin/Tegel/Teraso"
+     }
+    },
+    {
+     "name": "kualitas_lantai",
+     "label": "Kualitas Lantai",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Kosong": "Kosong",
+      "Bagus/Kualitas Tinggi": "Bagus/Kualitas Tinggi",
+      "Jelek/Kualitas Rendah": "Jelek/Kualitas Rendah"
+     }
+    },
+    {
+     "name": "sumber_penerangan",
+     "label": "Sumber Penerangan",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Listrik PLN meteran": "Listrik PLN meteran",
+      "Listrik PLN non meteran": "Listrik PLN non meteran",
+      "Listrik non-PLN": "Listrik non-PLN",
+      "Bukan listrik": "Bukan listrik"
+     }
+    },
+    {
+     "name": "daya_listrik",
+     "label": "Daya Listrik Terpasang",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Kosong": "Kosong",
+      "> 900 watt": "> 900 watt",
+      "=< 900 watt": "=< 900 watt"
+     }
+    },
+    {
+     "name": "bahan_bakar",
+     "label": "Bahan Bakar Memasak",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Arang/Kayu": "Arang/Kayu",
+      "Listrik/Gas": "Listrik/Gas"
+     }
+    },
+    {
+     "name": "sumber_air_minum",
+     "label": "Sumber Air Minum",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Air Permukaan (Sungai, Danau, dll)": "Air Permukaan (Sungai, Danau, dll)",
+      "Sumur Terlindung": "Sumur Terlindung",
+      "Sumur Tidak Terlindung": "Sumur Tidak Terlindung",
+      "Sumur Bor": "Sumur Bor",
+      "Air Kemasan/Isi Ulang": "Air Kemasan/Isi Ulang",
+      "Lainnya": "Lainnya"
+     }
+    },
+    {
+     "name": "fasilitas_bab",
+     "label": "Memiliki Fasilitas BAB",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Milik sendiri": "Milik sendiri",
+      "Umum/Bersama": "Umum/Bersama",
+      "Lainnya": "Lainnya"
+     }
+    },
+    {
+     "name": "resiko_stunting",
+     "label": "Resiko Stunting",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Bukan Target Sasaran": "Bukan Target Sasaran",
+      "Tidak Beresiko Stunting": "Tidak Beresiko Stunting",
+      "Beresiko Stunting": "Beresiko Stunting"
+     }
+    },
+    {
+     "name": "bpnt",
+     "label": "Penerima BPNT",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "bpum",
+     "label": "Penerima BPUM",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "bst",
+     "label": "Penerima BST",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "pkh",
+     "label": "Penerima PKH",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "sembako",
+     "label": "Penerima Sembako",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "prakerja",
+     "label": "Penerima Prakerja",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    },
+    {
+     "name": "kur",
+     "label": "Penerima KUR",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Ya": "Ya",
+      "Tidak": "Tidak"
+     }
+    }
+   ]
+  },
+  "pembinadata": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "history": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "approval": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item",
+      "note",
+      "type"
+     ],
+     "item": [
+      "id",
+      "nama",
+      "opd_id"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getColumnTelaah": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "pembinaspasial": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "history": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "approvalKabupaten": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item",
+      "notes",
+      "review"
+     ],
+     "item": [
+      "id",
+      "nama",
+      "opd_id",
+      "penelaah",
+      "penelaah_id",
+      "penelaah_nama"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "approvalKecamatan": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item",
+      "notes",
+      "review"
+     ],
+     "item": [
+      "id",
+      "nama",
+      "opd_id",
+      "penelaah",
+      "penelaah_id",
+      "penelaah_nama",
+      "wilayah_id"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "approvalKelurahan": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item",
+      "notes",
+      "review"
+     ],
+     "item": [
+      "id",
+      "opd_id",
+      "penelaah_id",
+      "wilayah_id",
+      "wilayah_level",
+      "wilayah_parent_id"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getApproval": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item"
+     ],
+     "item": [
+      "id",
+      "wilayah_id",
+      "wilayah_level"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "perdataset": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "resetSearch": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "search": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "keyword",
+      "search_referensi",
+      "search_type"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDetail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDetailKelurahan": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "id",
+      "wilayah_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDataWebgrid": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "saveWebgrid": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "saveWebgridKabupaten": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getKecamatan": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "hitungRekapKecamatan": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "hitungRekapKabupaten": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "downloadFileXls": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    }
+   }
+  },
+  "produsendata": {
+   "auth": "member",
+   "auth_scope": "index",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "save": {
+     "method": "POST",
+     "vars": [
+      "id"
+     ],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDaftarData": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "webgridData": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "uploadHandler": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id",
+      "wilayah_id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": true,
+     "download": false,
+     "redirect": false
+    },
+    "downloadFile": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "filename",
+      "id"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getFiles": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "id",
+      "wilayah_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getListMap": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "id",
+      "wilayah_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "uploaded_del": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "filename",
+      "id"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "xls": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "getKecamatan": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getKelurahan": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "hitungRekapKecamatan": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "hitungRekapKabupaten": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDaftarDataAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "hitungRekapDataKabupaten": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "hitungRekapDataKecamatan": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDaftarDataFormula": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "hitungUlangFormula": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "list",
+      "wilayah_id"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getHistory": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "id",
+      "wilayah_id",
+      "wilayah_level"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "bulk": {
+     "method": "GET",
+     "vars": [
+      "id",
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "ref_puskesmas": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "kode",
+     "label": "Kode",
+     "required": "true",
+     "placeholder": "Masukan Kode"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "alamat",
+     "label": "Alamat",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Alamat"
+    }
+   ]
+  },
+  "ref_referensi": {
+   "auth": "admin",
+   "auth_scope": "index",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "bulk": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    }
+   ]
+  },
+  "ref_satuan": {
+   "auth": "admin",
+   "auth_scope": "index",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id",
+      "position",
+      "rekap"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "position",
+      "rekap"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "bulk": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "rekap",
+     "label": "Rekap",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "akumulasi": "Akumulasi",
+      "rata-rata": "Rata - Rata",
+      "formula": "Formula"
+     }
+    }
+   ]
+  },
+  "ref_urusan": {
+   "auth": "admin",
+   "auth_scope": "index",
+   "cmds": {
+    "breadcrumb": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "nama"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "fields": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "kode",
+      "nama",
+      "opd_id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id",
+      "kode",
+      "level",
+      "nama",
+      "opd_id",
+      "parent_id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getUrusanAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "opd_id",
+     "label": "Organisasi Perangkat Daerah",
+     "type": "gov2component"
+    },
+    {
+     "name": "kode",
+     "label": "Kode",
+     "required": "true",
+     "placeholder": "Masukan Kode"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "level",
+     "label": "Level",
+     "type": "hidden",
+     "options": {
+      "1": "kategori",
+      "2": "urusan"
+     },
+     "placeholder": "Level"
+    }
+   ]
+  },
+  "ref_wilayah": {
+   "auth": "admin",
+   "auth_scope": "index",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "listWilayah": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "children": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "breadcrumb": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "nama"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id",
+      "nama"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "bulk": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "level",
+     "label": "Level",
+     "type": "hidden",
+     "options": {
+      "1": "provinsi",
+      "2": "kabupaten",
+      "3": "kecamatan",
+      "4": "kelurahan"
+     },
+     "placeholder": "Level"
+    }
+   ]
+  },
+  "sekretariat": {
+   "auth": "admin",
+   "auth_scope": "index",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "bulk": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "sifatdata": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "auditor_eksternal",
+      "deputi",
+      "direktur",
+      "kabag",
+      "kasubdit",
+      "kepala",
+      "pegawai",
+      "penegak_hukum",
+      "pengawas_internal"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "sifat",
+     "label": "Klasifikasi",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "Tertutup": "Tertutup",
+      "Terbatas": "Terbatas",
+      "Terbuka": "Terbuka"
+     }
+    },
+    {
+     "name": "pengertian",
+     "label": "Pengertian",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Pengertian"
+    },
+    {
+     "name": "hak_akses",
+     "label": "Hak Akses",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Hak Akses"
+    },
+    {
+     "name": "kepala",
+     "label": "Kepala",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "v": "(v) Memiliki Hak Akses",
+      "A": "(A) Dengan Izin dan, jika diperlukan, dengan batasan waktu",
+      "B": "(B) Dengan Izin dan dengan batasan waktu",
+      "C": "(C) Dengan Izin berdasarkan surat permintaan resmi",
+      "D": "(D) Dengan Izin dan sesuai kewenangan",
+      "E": "(E) Dengan Izin"
+     }
+    },
+    {
+     "name": "deputi",
+     "label": "Deputi",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "v": "(v) Memiliki Hak Akses",
+      "A": "(A) Dengan Izin dan, jika diperlukan, dengan batasan waktu",
+      "B": "(B) Dengan Izin dan dengan batasan waktu",
+      "C": "(C) Dengan Izin berdasarkan surat permintaan resmi",
+      "D": "(D) Dengan Izin dan sesuai kewenangan",
+      "E": "(E) Dengan Izin"
+     }
+    },
+    {
+     "name": "direktur",
+     "label": "Direktur",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "v": "(v) Memiliki Hak Akses",
+      "A": "(A) Dengan Izin dan, jika diperlukan, dengan batasan waktu",
+      "B": "(B) Dengan Izin dan dengan batasan waktu",
+      "C": "(C) Dengan Izin berdasarkan surat permintaan resmi",
+      "D": "(D) Dengan Izin dan sesuai kewenangan",
+      "E": "(E) Dengan Izin"
+     }
+    },
+    {
+     "name": "kasubdit",
+     "label": "Kasubdit",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "v": "(v) Memiliki Hak Akses",
+      "A": "(A) Dengan Izin dan, jika diperlukan, dengan batasan waktu",
+      "B": "(B) Dengan Izin dan dengan batasan waktu",
+      "C": "(C) Dengan Izin berdasarkan surat permintaan resmi",
+      "D": "(D) Dengan Izin dan sesuai kewenangan",
+      "E": "(E) Dengan Izin"
+     }
+    },
+    {
+     "name": "kabag",
+     "label": "Kabag",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "v": "(v) Memiliki Hak Akses",
+      "A": "(A) Dengan Izin dan, jika diperlukan, dengan batasan waktu",
+      "B": "(B) Dengan Izin dan dengan batasan waktu",
+      "C": "(C) Dengan Izin berdasarkan surat permintaan resmi",
+      "D": "(D) Dengan Izin dan sesuai kewenangan",
+      "E": "(E) Dengan Izin"
+     }
+    },
+    {
+     "name": "pegawai",
+     "label": "Pegawai",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "v": "(v) Memiliki Hak Akses",
+      "A": "(A) Dengan Izin dan, jika diperlukan, dengan batasan waktu",
+      "B": "(B) Dengan Izin dan dengan batasan waktu",
+      "C": "(C) Dengan Izin berdasarkan surat permintaan resmi",
+      "D": "(D) Dengan Izin dan sesuai kewenangan",
+      "E": "(E) Dengan Izin"
+     }
+    },
+    {
+     "name": "pengawas_internal",
+     "label": "Pengawas Internal",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "v": "(v) Memiliki Hak Akses",
+      "A": "(A) Dengan Izin dan, jika diperlukan, dengan batasan waktu",
+      "B": "(B) Dengan Izin dan dengan batasan waktu",
+      "C": "(C) Dengan Izin berdasarkan surat permintaan resmi",
+      "D": "(D) Dengan Izin dan sesuai kewenangan",
+      "E": "(E) Dengan Izin"
+     }
+    },
+    {
+     "name": "auditor_eksternal",
+     "label": "Auditor Eksternal",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "v": "(v) Memiliki Hak Akses",
+      "A": "(A) Dengan Izin dan, jika diperlukan, dengan batasan waktu",
+      "B": "(B) Dengan Izin dan dengan batasan waktu",
+      "C": "(C) Dengan Izin berdasarkan surat permintaan resmi",
+      "D": "(D) Dengan Izin dan sesuai kewenangan",
+      "E": "(E) Dengan Izin"
+     }
+    },
+    {
+     "name": "penegak_hukum",
+     "label": "Penegak Hukum",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "v": "(v) Memiliki Hak Akses",
+      "A": "(A) Dengan Izin dan, jika diperlukan, dengan batasan waktu",
+      "B": "(B) Dengan Izin dan dengan batasan waktu",
+      "C": "(C) Dengan Izin berdasarkan surat permintaan resmi",
+      "D": "(D) Dengan Izin dan sesuai kewenangan",
+      "E": "(E) Dengan Izin"
+     }
+    }
+   ]
+  },
+  "spatial": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "getMenuSidebarWilayah": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getListStunting": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "color",
+      "detail",
+      "wilayah_id"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "standardata": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "daftar_data_id",
+      "dasar_rujukan",
+      "definisi",
+      "klasifikasi",
+      "standar_data_id",
+      "ukuran"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "permission": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getDataWebgrid": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "save": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "standar_data_id",
+     "label": "Standar Data ID",
+     "type": "hidden",
+     "placeholder": "Nomor Standar Data ID"
+    },
+    {
+     "name": "daftar_data_id",
+     "label": "Standar Data ID",
+     "type": "hidden",
+     "placeholder": "Nomor Standar Data ID"
+    },
+    {
+     "name": "konsep_data",
+     "label": "Konsep Data",
+     "placeholder": "Masukan Konsep Data"
+    },
+    {
+     "name": "definisi",
+     "label": "Definisi",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Definisi"
+    },
+    {
+     "name": "klasifikasi",
+     "label": "Klasifikasi",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Klasifikasi"
+    },
+    {
+     "name": "ukuran",
+     "label": "Ukuran",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Ukuran"
+    },
+    {
+     "name": "dasar_rujukan",
+     "label": "Dasar Rujukan",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Dasar Rujukan"
+    }
+   ]
+  },
+  "stunting": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getWilayah": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "save": {
+     "method": "POST",
+     "vars": [
+      "id"
+     ],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "saveStatus": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "id",
+      "status"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "nik",
+     "label": "NIK",
+     "required": "true",
+     "placeholder": "Masukan NIK"
+    },
+    {
+     "name": "name",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "jk",
+     "label": "Jenis Kelamin",
+     "type": "select",
+     "required": "true",
+     "options": {
+      "L": "Laki - Laki",
+      "P": "Perempuan"
+     }
+    },
+    {
+     "name": "tgl_lahir",
+     "label": "Tanggal Lahir",
+     "type": "date",
+     "required": "true"
+    },
+    {
+     "name": "bb_lahir",
+     "label": "BB Lahir",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan BB Lahir"
+    },
+    {
+     "name": "tb_lahir",
+     "label": "TB Lahir",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan TB Lahir"
+    },
+    {
+     "name": "nama_ortu",
+     "label": "Nama Ortu",
+     "required": "true",
+     "placeholder": "Masukan Nama Ortu"
+    },
+    {
+     "name": "prov",
+     "label": "Provinsi",
+     "required": "true",
+     "placeholder": "Masukan Provinsi"
+    },
+    {
+     "name": "kota",
+     "label": "Kota",
+     "required": "true",
+     "placeholder": "Masukan Kota"
+    },
+    {
+     "name": "kec",
+     "label": "Kecamatan",
+     "required": "true",
+     "placeholder": "Masukan Kecamatan"
+    },
+    {
+     "name": "puskesmas",
+     "label": "Puskesmas",
+     "required": "true",
+     "placeholder": "Masukan Puskesmas"
+    },
+    {
+     "name": "desa",
+     "label": "Desa",
+     "required": "true",
+     "placeholder": "Masukan Desa"
+    },
+    {
+     "name": "posyandu",
+     "label": "Posyandu",
+     "required": "true",
+     "placeholder": "Masukan Posyandu"
+    },
+    {
+     "name": "rt",
+     "label": "RT",
+     "required": "true",
+     "placeholder": "Masukan RT"
+    },
+    {
+     "name": "rw",
+     "label": "RW",
+     "required": "true",
+     "placeholder": "Masukan RW"
+    },
+    {
+     "name": "alamat",
+     "label": "Alamat",
+     "type": "textarea",
+     "required": "true",
+     "placeholder": "Masukan Alamat"
+    },
+    {
+     "name": "usia_saat_ukur",
+     "label": "Usia Saat Ukur",
+     "required": "true",
+     "placeholder": "Masukan Usia Saat Ukur"
+    },
+    {
+     "name": "tanggal_pengukuran",
+     "label": "Tanggal Pengukuran",
+     "type": "date",
+     "required": "true",
+     "placeholder": "Masukan Tanggal Pengukuran"
+    },
+    {
+     "name": "berat",
+     "label": "Berat",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Berat"
+    },
+    {
+     "name": "tinggi",
+     "label": "Tinggi",
+     "type": "number",
+     "required": "true",
+     "placeholder": "Masukan Tinggi"
+    },
+    {
+     "name": "bb_u",
+     "label": "BB/U",
+     "required": "true",
+     "placeholder": "Masukan BB/U"
+    },
+    {
+     "name": "tb_u",
+     "label": "TB/U",
+     "required": "true",
+     "placeholder": "Masukan TB/U"
+    },
+    {
+     "name": "bb_tb",
+     "label": "BB/TB",
+     "required": "true",
+     "placeholder": "Masukan BB/TB"
+    },
+    {
+     "name": "naik_bb",
+     "label": "Naik BB",
+     "required": "true",
+     "placeholder": "Masukan Naik BB"
+    }
+   ]
+  },
+  "terbatas": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "resetSearch": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "search": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "keyword",
+      "search_jenis",
+      "search_referensi",
+      "search_type"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "xlsAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "xlsPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "snapshotKelurahan": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "snapshotKecamatan": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "snapshotKabupaten": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "terbuka": {
+   "auth": "public",
+   "auth_scope": "ctor",
+   "cmds": {
+    "resetSearch": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "search": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "keyword",
+      "search_jenis",
+      "search_referensi",
+      "search_type"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "xlsAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "xlsPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "dataAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "snapshotData": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "tertutup": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "resetSearch": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "search": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "keyword",
+      "search_jenis",
+      "search_referensi",
+      "search_type"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "xlsAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "xlsPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvAll": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "csvPerPage": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    },
+    "snapshotKelurahan": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "snapshotKecamatan": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "snapshotKabupaten": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "walidata": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "detail": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "referensi_id"
+     ],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "history": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "approvalKabupaten": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item",
+      "notes",
+      "review"
+     ],
+     "item": [
+      "id",
+      "nama",
+      "opd_id",
+      "penelaah",
+      "penelaah_id",
+      "penelaah_nama"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "approvalKecamatan": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item",
+      "notes",
+      "review"
+     ],
+     "item": [
+      "id",
+      "nama",
+      "opd_id",
+      "penelaah",
+      "penelaah_id",
+      "penelaah_nama",
+      "wilayah_id"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "approvalKelurahan": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item",
+      "notes",
+      "review"
+     ],
+     "item": [
+      "id",
+      "opd_id",
+      "penelaah_id",
+      "wilayah_id",
+      "wilayah_level",
+      "wilayah_parent_id"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getApproval": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [
+      "item"
+     ],
+     "item": [
+      "id",
+      "wilayah_id",
+      "wilayah_level"
+     ],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "webgrid_statistik": {
+   "auth": "admin",
+   "auth_scope": "ctor",
+   "cmds": {}
+  },
+  "wilayah": {
+   "auth": "admin",
+   "auth_scope": "index",
+   "cmds": {
+    "getMenuSidebar": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getMap": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "filename"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": true,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "nama",
+     "label": "Nama",
+     "required": "true",
+     "placeholder": "Masukan Nama"
+    },
+    {
+     "name": "level",
+     "label": "Level",
+     "type": "hidden",
+     "options": {
+      "1": "provinsi",
+      "2": "kabupaten",
+      "3": "kecamatan",
+      "4": "kelurahan"
+     },
+     "placeholder": "Level"
+    }
+   ]
+  },
+  "wilayahmember": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "setTag": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "unSetTag": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "getTags": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [
+      "id",
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  }
+ }
+}

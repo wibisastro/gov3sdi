@@ -1,0 +1,16 @@
+---
+name: sdi_pembina_telaah
+description: Pembina Data (admin ber-tagging OPD bps/bappeda) menelaah metadata daftar data di menu Pemeriksaan > Metadata — memberi saran/advice lalu approve/reject dengan catatan.
+---
+# sdi_pembina_telaah
+
+Prasyarat: `sdi_whoami` → role `admin` dan `konteks.tagging_opd.portal` ∈ {bps, bappeda}; selain itu portal menolak (AccessDenied).
+
+1. Daftar: `sdi_pembinadata cmd=table scroll=1 id=0` → tampilkan id, nama, OPD, jenis, satuan, status.
+2. Untuk satu daftar data: `sdi_pembinadata cmd=detail id=…` (kode indikator, definisi, formula, referensi, urusan, kontak, lisensi) dan
+   `cmd=history id=…` (telaah sebelumnya). Bandingkan dengan standar: `sdi_standardata cmd=detail id=…`.
+3. Susun saran (advice) yang konkret: kelengkapan metadata (definisi, satuan, cara hitung, kode indikator, referensi/urusan, lisensi/kontak), konsistensi
+   nama & type (angka/formula/pertumbuhan). Tawarkan ke pengguna sebagai teks catatan.
+4. `sdi_pembina_telaah daftar_data_id=… tipe=approved|rejected catatan="<saran>" cek_saja=true` → konfirmasi, lalu eksekusi tanpa `cek_saja`.
+   Portal menolak catatan kosong. Balasan `notification` "… berhasil di approved/rejected".
+5. Spasial: gunakan `sdi_pembinaspasial` (`cmd=table scroll=1 id=<wilayah_id>`, lalu `approvalKabupaten|Kecamatan|Kelurahan data={item, review, notes}` — item = baris tabel).

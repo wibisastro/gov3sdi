@@ -1,0 +1,15 @@
+---
+name: sdi_kueri_data
+description: Menjawab permintaan data dari prompt ("tampilkan data stunting 3 tahun terakhir", "berapa … per kecamatan") memakai menu Penyebarluasan/Pemanfaatan SDI — cari dataset, ambil deret nilai per wilayah & tahun, sajikan tabel/ringkasan.
+---
+# sdi_kueri_data
+
+1. Kata kunci: ambil istilah inti (mis. "stunting"). `sdi_cari_data kata_kunci="stunting"` (default sifat terbuka = katalog DCAT publik).
+   - Banyak hasil → tampilkan judul + OPD + satuan, tanya mana yang dimaksud; hasil kosong → coba sinonim atau `sifat=terbatas|tertutup` (butuh login/role).
+2. Rentang tahun: "3 tahun terakhir" → `tahun_dari = tahun_terbesar_tersedia - 2` (lihat `tahun_tersedia` di balasan pertama, bukan tahun kalender).
+3. `sdi_data_nilai daftar_data_id=<id> tahun_dari=… tahun_sampai=… level=kabupaten|kecamatan|kelurahan wilayah="<nama>"`.
+   - Sumber `dcat/data` (terbuka) memberi level, kode_wilayah, wilayah, tahun, nilai; sumber `dataset/detail` (bukan terbuka) per kecamatan.
+   - `DATA_UNAVAILABLE` = dataset tidak terbuka dan role tidak cukup → jelaskan.
+4. Sajikan: tabel wilayah × tahun (pivot), sebut satuan & OPD publisher, tren singkat (naik/turun, selisih). Jangan mengarang nilai; sel kosong = "tidak ada data".
+5. Ekspor bila diminta: `sdi_dcat cmd=csv id=<id>` / `cmd=xlsx` (balasan base64 → simpan ke berkas), atau `sdi_terbuka cmd=xlsAll`.
+6. Analisis lanjutan (IKU, IPM, PDRB): daftar data bertema itu ada di katalog dengan keyword/tema — pakai `sdi_cari_data` dengan kata kunci tema.
