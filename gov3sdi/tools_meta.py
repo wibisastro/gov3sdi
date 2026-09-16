@@ -628,7 +628,7 @@ async def _cari_daftar_data(s: UserSession, target: str | None, target_id: int |
       "Penugasan (tagging) pengguna ke OPD, wilayah (kecamatan/kelurahan), atau daftar data — menu Penugasan portal (narasi wiki PENUGASAN OPD/WILAYAH/DATA; admin atau webmaster). "
       "jenis='opd'|'wilayah'|'data'; aksi='daftar' (siapa yang ditugaskan pada target), 'tag', 'lepas'; target = nama (substring unik) atau target_id; "
       "pengguna = email atau nama akun (dicari di halaman Roles). Tanpa target: daftar OPD / cari wilayah / daftar data tersedia. "
-      "Aturan portal: member OPD hanya boleh tag guest, admin OPD tag guest/member, webmaster bebas; pengguna yang ditugaskan perlu login ulang.")
+      "Aturan portal: member OPD hanya boleh tag guest, admin OPD tag guest/member, webmaster bebas; satu pengguna hanya boleh satu OPD (portal menolak 'sudah ada ditugaskan di OPD …'); pengguna yang ditugaskan perlu login ulang.")
 async def sdi_penugasan(ctx: Context, jenis: str, aksi: str = "daftar", target: str | None = None, target_id: int | None = None,
                         pengguna: str | None = None) -> dict:
     try:
@@ -662,9 +662,12 @@ async def sdi_penugasan(ctx: Context, jenis: str, aksi: str = "daftar", target: 
                     "message": f"{label} '{target or target_id}' tidak ditemukan / tidak unik", "kandidat": [{"id": r.get("id"), "nama": r.get("nama"), "level_label": r.get("level_label")} for r in kandidat][:40]}
         tid = row.get("id")
         target_ringkas = {"id": tid, "nama": row.get("nama_bersih") or row.get("nama"), "level_label": row.get("level_label"), "portal": row.get("portal")}
-        # --- yang sudah ditugaskan
-        tags_out = await CLIENT.call(s, "GET", f"{APP}/{mvc}/getTags/{tid}")
-        tags = _rows(tags_out.get("result"))
+        # --- yang sudah ditugaskan. Semantik getTags/{id} framework (crudHandler::doBrowseTags) = tag semua ANAK dari induk id
+        #     (WHERE {source}_parent = id) — UI memanggilnya dengan id induk tabel lalu mencocokkan per baris via source_id;
+        #     datamember menimpa doBrowseTags tanpa filter (semua baris). Jadi: panggil dengan parent_id lalu saring source_id == target.
+        induk = row.get("parent_id") if jenis != "data" else 0
+        tags_out = await CLIENT.call(s, "GET", f"{APP}/{mvc}/getTags/{int(induk or 0)}")
+        tags = [t for t in _rows(tags_out.get("result")) if str(t.get("source_id")) == str(tid)]
         ditugaskan = [{"tagging_id": t.get("id"), "member_id": t.get("target_id"), "nama": t.get("target_fullname"), "account_id": t.get("account_id")} for t in tags]
         if aksi == "daftar":
             return {"ok": True, "jenis": jenis, "target": target_ringkas, "jumlah": len(ditugaskan), "ditugaskan": ditugaskan}
