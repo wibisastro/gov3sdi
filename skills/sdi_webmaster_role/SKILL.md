@@ -1,26 +1,27 @@
 ---
 name: sdi_webmaster_role
-description: Webmaster/admin mengelola pengguna portal SDI dari prompt — ubah role (guest/member/admin), penugasan OPD, wilayah, dan daftar data, sesuai matriks izin halaman Pengaturan > Role dan menu Penugasan.
+description: Webmaster/admin mengelola pengguna portal SDI dari prompt — ubah role (guest/member/admin), penugasan OPD, wilayah, dan daftar data, serta monitoring Sekretariat; mengikuti narasi wiki PENGUBAHAN ROLE GUEST/MEMBER/ADMIN, PENUGASAN OPD/WILAYAH/DATA, SEKRETARIAT - MONITORING.
 ---
 # sdi_webmaster_role
 
-Prasyarat: `sdi_whoami` → `member.role` = `webmaster` (semua) atau `admin` (hanya guest↔member).
+Prasyarat: `sdi_whoami` → `member.role` = `webmaster` (semua) atau `admin` (penugasan; ubah role hanya guest↔member).
 
-## Ubah role
-1. Temukan pengguna: `sdi_role aksi=cari email=…` (atau `nama=`). Tampilkan id, nama, email, role sekarang.
-2. Konfirmasi ke pengguna: "ubah <nama> dari <role> menjadi <role_baru>?"
+## Ubah role (narasi PENGUBAHAN ROLE GUEST / MEMBER / ADMIN)
+1. Temukan pengguna: `sdi_role aksi=cari email=…` (atau `nama=`); tool menyisir halaman Roles guest→webmaster beberapa scroll. Tampilkan id, nama, email, role sekarang.
+2. Konfirmasi: "ubah <nama> dari <role> menjadi <role_baru>?"
 3. `sdi_role aksi=ubah email=… role_baru=member|admin|guest` (opsional `status=active|suspended`).
-   - `ROLE_FORBIDDEN` → jelaskan matriks: webmaster boleh guest/member/admin → role lain kecuali webmaster (hanya superuser di `xml/superuser.xml`);
-     admin hanya guest→member dan member→guest.
-4. Ingatkan: pengguna harus logout/login ulang di portal agar role baru dibaca.
+   Matriks portal: webmaster → guest jadi member/admin, member jadi guest/admin, admin jadi guest/member; role webmaster hanya lewat Super User (`xml/superuser.xml`). Admin hanya guest↔member. `ROLE_FORBIDDEN` → jelaskan.
+4. Balasan sukses = "Operasi UPDATE berhasil" (portal: akun hilang dari halaman role lama + "Update Berhasil"). Ingatkan pengguna login ulang.
 
-## Penugasan (tagging) — alur portal: role dulu, baru penugasan
-- OPD: `sdi_opdmember cmd=table scroll=1 id=0` (pohon OPD) → pilih `opd_id`; `cmd=getTags id=<opd_id>` (siapa saja yang sudah ditugaskan);
-  `cmd=setTag fields={source_id:<opd_id>, target_id:<member.id>}`; lepas: `cmd=unSetTag fields={id:<id tagging>}`.
-  Aturan portal: member OPD hanya boleh tag guest; admin OPD tag guest/member; webmaster bebas.
-- Wilayah (kec/desa): `sdi_wilayahmember` pola sama (`source_id` = wilayah_id; `sdi_konteks aksi=daftar_wilayah` untuk id).
-- Daftar data (produsen tematik): `sdi_datamember` pola sama (`source_id` = daftar_data_id; `cmd=table2` = daftar data).
-- `member.id` (bukan account_id) diambil dari `sdi_role aksi=cari`.
+## Penugasan (narasi PENUGASAN OPD / WILAYAH / DATA) — admin atau webmaster
+Alur portal: pastikan akun ada (cari di tabel Akun) → pilih induk (Eselon 1 - Bupati → OPD; Kecamatan → Kelurahan; Data) → tombol Tags → cari akun → "Tagging Berhasil".
+- Satu tool: `sdi_penugasan jenis=opd|wilayah|data aksi=daftar|tag|lepas target=<id atau nama OPD/wilayah/daftar data> pengguna=<email atau nama>`.
+  - `aksi=daftar target=…` → siapa yang sudah ditugaskan (getTags).
+  - `aksi=tag` → setTag; balasan sukses `is-primary`; 409/AlreadyTagged bila sudah ada.
+  - `aksi=lepas` → unSetTag pada baris tagging pengguna itu.
+  - Wilayah: kecamatan atau kelurahan (tool mencari lewat pencarian wilayah); Data: nama daftar data (substring unik).
+- Aturan portal: member OPD hanya boleh tag guest; admin OPD tag guest/member; webmaster bebas. Pengguna yang ditugaskan OPD harus refresh/login ulang agar OPD-nya aktif.
+- Tool per-MVC bila perlu detail: `sdi_opdmember`, `sdi_wilayahmember`, `sdi_datamember` (cmd table/getTags/setTag/unSetTag).
 
-## Rujukan probis
-Wiki SDI KUKAR: Roles, Membership, Manual §ROLE MANAGEMENT/PENUGASAN — guest → (webmaster) → member/admin → penugasan OPD → refresh.
+## Monitoring (narasi SEKRETARIAT - MONITORING)
+`sdi_sekretariat cmd=table scroll=1 id=0` → daftar petugas + role + tagging OPD/wilayah; `cmd=detail id=<account_id>` → login terakhir, jumlah login, daftar data yang ditugaskan (padanan tombol "+" di portal).
