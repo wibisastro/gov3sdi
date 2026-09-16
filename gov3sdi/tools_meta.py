@@ -164,7 +164,27 @@ async def sdi_konteks(ctx: Context, aksi: str = "lihat", id: int | None = None, 
             if not cari:
                 return {"ok": False, "error": "MISSING_VARS", "message": "cari = nama wilayah"}
             out = await CLIENT.call(s, "GET", "gov2wilayah/sidepanel/searchWilayah", params={"q": cari})
-            return {"ok": out["ok"], "wilayah": _rows(out.get("result")), "http_status": out["http_status"]}
+            rows = _rows(out.get("result")) if out["ok"] else []
+            if out["ok"] and rows:
+                return {"ok": True, "sumber": "gov2wilayah/searchWilayah", "wilayah": rows}
+            # Cadangan: sisir kecamatan → desa/kelurahan kabupaten portal (searchWilayah framework bisa 500 / kosong)
+            k = await _konteks(s)
+            kab = int(((k.get("wilayah_kab") or k.get("wilayah") or {}).get("id")) or 0)
+            key = _norm(cari)
+            hasil = []
+            kec = _rows((await CLIENT.call(s, "GET", f"gov2wilayah/sidepanel/listWilayah/1/{kab}")).get("result"))
+            for kc in kec:
+                if key in _norm(str(kc.get("nama", ""))):
+                    hasil.append(kc)
+            for kc in kec:
+                for d in _rows((await CLIENT.call(s, "GET", f"gov2wilayah/sidepanel/listWilayah/1/{kc.get('id')}")).get("result")):
+                    if key in _norm(str(d.get("nama", ""))):
+                        d = dict(d); d["kecamatan_nama"] = kc.get("nama"); hasil.append(d)
+                if len(hasil) >= 50:
+                    break
+            return {"ok": True, "sumber": "sisir listWilayah (cadangan)", "jumlah": len(hasil),
+                    "wilayah": [{kk: r.get(kk) for kk in ("id", "parent_id", "level", "level_label", "nama", "kecamatan_nama")} for r in hasil[:50]],
+                    "catatan_framework": None if out["ok"] else f"searchWilayah HTTP {out['http_status']}"}
         if aksi == "pilih_wilayah":
             if id is None:
                 return {"ok": False, "error": "MISSING_VARS", "message": "id wilayah wajib"}

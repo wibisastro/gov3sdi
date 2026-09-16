@@ -172,6 +172,21 @@ def _parse_body(response: httpx.Response) -> Any:
             return json.loads(t)
         except ValueError:
             pass
+    # Stage dev: display_errors=1 → notice/deprecated PHP ("<br /><b>Deprecated</b>: ...") mendahului JSON.
+    # Ambil JSON pertama yang valid setelah notice, tetapi jangan pada halaman HTML utuh.
+    if "<html" not in t[:400].lower():
+        for i, ch in enumerate(t):
+            if ch in "[{":
+                try:
+                    obj = json.loads(t[i:])
+                except ValueError:
+                    break
+                if isinstance(obj, (dict, list)):
+                    notice = re.sub(r"<[^>]+>", "", t[:i]).strip()
+                    if isinstance(obj, dict):
+                        obj["_php_notice"] = notice[:300]
+                    return obj
+                break
     return text
 
 
