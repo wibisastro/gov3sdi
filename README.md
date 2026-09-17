@@ -54,9 +54,27 @@ Audit satu baris JSON per pertukaran/panggilan di logger `gov3sdi.audit` (email,
 * `sdi_unggah_berkas` — unggah KML/PDF/XLSX ke daftar data + wilayah (`produsendata/uploadHandler`).
 * `sdi_excel_baca` — xlsx → baris JSON (untuk "kasih file excel → entri").
 * `sdi_call` — panggilan mentah ke app `sdi`/`gov2login`/`gov2wilayah`/`gov2option`.
+* `sdi_help_*` (server **gov3sdi-help**) — basis pengetahuan proses bisnis: diagnosa keluhan, prosedur task + prasyarat, kamus error, persona, aturan field, syarat halaman.
 
 Katalog dibangun otomatis dari controller: `python3 tools/gen_catalog.py <path sdi-staging> > gov3sdi/catalog.json`,
 lalu dianotasi di `gov3sdi/curated.py` (deskripsi, variabel wajib, matriks role). Regenerasi tiap kali controller berubah.
+
+## gov3sdi-help — basis pengetahuan proses bisnis (skill `sdi_help`)
+
+Server MCP kedua di repo yang sama (`python -m gov3sdi.help`, port 8231, `/mcp`, `/health`) yang **hanya membaca** folder
+`knowledge/` — tidak menyentuh portal. Dipakai skill `skills/sdi_help` untuk menjawab "bagaimana cara …", "kenapa saya tidak bisa …",
+"field X tidak ada", "urutan/syarat/data apa" dalam konteks role/persona pengguna (konteks diambil dari `sdi_whoami` server gov3sdi dan
+diberikan sebagai argumen `whoami`).
+
+| Berkas | Isi |
+|---|---|
+| `knowledge/panduan/*.md` | narasi: peta proses, akun/role/penugasan, perencanaan, pengumpulan, pemeriksaan, penyebarluasan, troubleshooting, peta tool |
+| `knowledge/roles.json`, `menu.json`, `data_model.json` | persona (role × penugasan), matriks ubah role, gerbang tiap MVC (`gerbang_cek`), aturan type/jenis/sifat/rekap/status, field kondisional form metadata |
+| `knowledge/tasks.json`, `errors.json`, `diagnosa.json` | tugas (prasyarat terukur, input, langkah + tool), kamus error (pola regex → sebab/solusi/berwenang), pohon diagnosa gejala → cek konteks |
+| `gov3sdi/help/kb.py`, `server.py` | mesin: pencarian, evaluasi prasyarat, diagnosa; tool `sdi_help_daftar|baca|cari|task|error|diagnosa|persona|field|halaman|aturan` |
+
+Gerbang: `Authorization: Bearer` cocok `GOV3SDI_HELP_BEARER_TOKENS` (jatuh ke `GOV3SDI_BEARER_TOKENS`); keduanya kosong = terbuka.
+`GOV3SDI_KNOWLEDGE_DIR` bila folder dipindah. Uji: `pytest tests/test_help.py` (konsistensi id/tool/rujukan + contoh diagnosa + e2e MCP).
 
 ## Menjalankan
 
@@ -65,6 +83,7 @@ uv venv -p 3.11 .venv && VIRTUAL_ENV=.venv uv pip install -e ".[dev]"
 cp berkas contoh env (tidak disertakan) /etc/gov3sdi/gov3sdi.env   # isi rahasia
 set -a; . /etc/gov3sdi/gov3sdi.env; set +a
 .venv/bin/python -m gov3sdi            # http://127.0.0.1:8230/mcp  (GET /health tanpa bearer)
+.venv/bin/python -m gov3sdi.help       # http://127.0.0.1:8231/mcp  basis pengetahuan sdi_help (knowledge/)
 .venv/bin/python -m pytest tests -q    # 20 uji ujung-ke-ujung: klien MCP → gov3sdi → becik tiruan (tests/fake_becik.py)
 ```
 
