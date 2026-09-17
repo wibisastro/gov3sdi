@@ -47,13 +47,15 @@ Audit satu baris JSON per pertukaran/panggilan di logger `gov3sdi.audit` (email,
   (kunci POST lain), `query` (query string), `file` ({name, base64|url} multipart), `method`. Validasi dari katalog.
 * `sdi_konteks` — topbar Wilayah/Instansi + tahun aktif (daftar/cari/pilih/reset wilayah, daftar/pilih/reset instansi, set_tahun).
 * `sdi_role` — Pengaturan > Role (`/gov2login/user/{role}`): daftar, cari, ubah (matriks izin portal ditegakkan).
+* `sdi_penugasan` — tagging OPD/wilayah/daftar data (`jenis=opd|wilayah|data`, `aksi=daftar|tag|lepas`; semantik `getTags` induk + saring `source_id`).
+* `sdi_rekap_snapshot` — Hitung Rekap kecamatan/kabupaten lalu Snapshot dataset terbatas/tertutup (narasi HITUNG REKAP - SNAPSHOT).
 * `sdi_produsen_entri` — entri nilai per desa/kelurahan (webgridData → save), cocokkan id/nama, `cek_saja`.
 * `sdi_cari_data` / `sdi_data_nilai` — kueri dataset (DCAT publik untuk terbuka; search+table untuk terbatas/tertutup;
   deret nilai per wilayah/tahun dengan filter tahun/level/wilayah).
-* `sdi_walidata_telaah` / `sdi_pembina_telaah` — pemeriksaan sektoral (approval per level wilayah) & telaah metadata.
+* `sdi_walidata_telaah` (`jenis=sektoral|spasial`) / `sdi_pembina_telaah` — pemeriksaan sektoral/spasial (approval per level wilayah) & telaah metadata.
 * `sdi_unggah_berkas` — unggah KML/PDF/XLSX ke daftar data + wilayah (`produsendata/uploadHandler`).
 * `sdi_excel_baca` — xlsx → baris JSON (untuk "kasih file excel → entri").
-* `sdi_call` — panggilan mentah ke app `sdi`/`gov2login`/`gov2wilayah`/`gov2option`.
+* `sdi_call` — panggilan mentah ke app `sdi`/`gov2login`/`gov2wilayah`/`gov2option` (tanpa validasi; method & segmen GET tetap dari katalog untuk app `sdi`).
 * `sdi_help_*` (server **gov3sdi-help**) — basis pengetahuan proses bisnis: diagnosa keluhan, prosedur task + prasyarat, kamus error, persona, aturan field, syarat halaman.
 
 Katalog dibangun otomatis dari controller: `python3 tools/gen_catalog.py <path sdi-staging> > gov3sdi/catalog.json`,
@@ -84,7 +86,7 @@ cp berkas contoh env (tidak disertakan) /etc/gov3sdi/gov3sdi.env   # isi rahasia
 set -a; . /etc/gov3sdi/gov3sdi.env; set +a
 .venv/bin/python -m gov3sdi            # http://127.0.0.1:8230/mcp  (GET /health tanpa bearer)
 .venv/bin/python -m gov3sdi.help       # http://127.0.0.1:8231/mcp  basis pengetahuan sdi_help (knowledge/)
-.venv/bin/python -m pytest tests -q    # 20 uji ujung-ke-ujung: klien MCP → gov3sdi → becik tiruan (tests/fake_becik.py)
+.venv/bin/python -m pytest tests -q    # 43 uji: 24 ujung-ke-ujung klien MCP → gov3sdi → becik tiruan (tests/fake_becik.py) + 19 basis pengetahuan/help
 ```
 
 Uji cepat dari laptop dengan cookie sendiri (mode personal):

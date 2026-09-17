@@ -4,7 +4,7 @@ description: Produsen Data (member/admin OPD) mengentri nilai daftar data per ke
 ---
 # sdi_produsen_entri
 
-Prasyarat: `sdi_whoami` → role `member`/`admin` dan `konteks.instansi` terisi (OPD penugasan). Tanpa OPD → minta admin/webmaster menugaskan (skill sdi_webmaster_role). Member yang tidak ditugaskan wilayah boleh mengentri kecamatan/kelurahan mana pun; yang ditugaskan wilayah hanya wilayahnya.
+Prasyarat: `sdi_whoami` → role `member` dengan `konteks.instansi` terisi (OPD penugasan = Produsen Data). Admin/webmaster: halaman portal read-only; tool tetap bisa dipakai untuk pengujian tetapi mengembalikan `peringatan_role` — sebutkan ke pengguna dan minta konfirmasi. Tanpa OPD → minta admin menugaskan (skill sdi_webmaster_role / `sdi_penugasan jenis=opd`).
 
 ## Entri (narasi INPUT DATA: listbox Kecamatan → Kelurahan → Edit Webgrid → isi kolom Angka → Simpan)
 1. Desa/kelurahan: `sdi_konteks aksi=cari_wilayah cari=<nama desa>` → pastikan `level_label` = kelurahan; simpan `id`. Bila pengguna menyebut kecamatan saja: `daftar_wilayah id=<kec_id>` lalu tanya desanya.

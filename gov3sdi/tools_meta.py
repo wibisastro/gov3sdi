@@ -58,12 +58,16 @@ def _norm(s: str) -> str:
 # ------------------------------------------------------------------ whoami / katalog / menu / fields
 
 @_reg("sdi_whoami", "Identitas & konteks pengguna kancil di portal SDI: email, mode identitas, member (id, account_id, role), "
-      "konteks wilayah aktif + jalur kab→kec→desa, instansi/OPD aktif, tahun aktif, dan menu tahap SDI yang boleh diakses. Panggil pertama kali.")
+      "konteks wilayah aktif + jalur kab→kec→desa, instansi/OPD aktif (+ tagging), tahun aktif & tahun tersedia (index/loadConfig), "
+      "nama profil persona portal (xml/userroles.xml), dan ringkasan peran SDI. Menu yang boleh dibuka: sdi_menu; persona rinci: sdi_help_persona. Panggil pertama kali.")
 async def sdi_whoami(ctx: Context) -> dict:
     try:
         s = await sess(ctx)
         k = await _konteks(s)
         cfg = await CLIENT.call(s, "GET", f"{APP}/index/getListConfig")
+        lc_out = await CLIENT.call(s, "GET", f"{APP}/index/loadConfig")
+        lc = lc_out.get("result") if lc_out.get("ok") and isinstance(lc_out.get("result"), dict) else {}
+        profil = (lc.get("profile") or {}) if isinstance(lc.get("profile"), dict) else {}
         cl = s.claims()
         role = k.get("role") or cl.get("userRole") or s.member.get("role")
         return {
@@ -74,25 +78,39 @@ async def sdi_whoami(ctx: Context) -> dict:
             "konteks": {"wilayah": k.get("wilayah"), "wilayah_path": k.get("wilayah_path"), "instansi": k.get("instansi"),
                         "locked": k.get("locked"), "tagging_opd": (cfg.get("result") or {}).get("tagging_opd") if isinstance(cfg.get("result"), dict) else None,
                         "opd_sesi": {"opd_id": cl.get("opd_id"), "opd": cl.get("opd"), "unit_nama": cl.get("unit_nama"), "is_tagging_opd": cl.get("is_tagging_opd")}},
-            "peran_sdi": _peran(role, cl),
-            "catatan": "Role diambil dari member portal (bisa naik lewat superuser.xml). Konteks wilayah/instansi mengikuti panel topbar portal; ubah lewat sdi_konteks.",
+            "tahun_aktif": lc.get("active_year"),
+            "tahun_tersedia": [t.get("nama") if isinstance(t, dict) else t for t in (lc.get("options_tahun") or [])] or None,
+            "profil_portal": profil.get("name"),
+            "peran_sdi": _peran(role, cl, profil.get("name")),
+            "catatan": "Role diambil dari member portal (bisa naik lewat superuser.xml). Konteks wilayah/instansi mengikuti panel topbar portal; ubah lewat sdi_konteks. Tahun aktif: sdi_konteks aksi=set_tahun.",
         }
     except Exception as e:  # noqa: BLE001
         return err(e)
 
 
-def _peran(role: str | None, cl: dict) -> str:
-    portal = ((cl.get("data_tagging_opd") or {}) if isinstance(cl.get("data_tagging_opd"), dict) else {}).get("portal")
+def _peran(role: str | None, cl: dict, profil: str | None = None) -> str:
+    """Ringkasan persona SDI dari role + penugasan OPD sesi (rinci: sdi_help_persona; nama resmi: profil_portal/userroles.xml)."""
+    tag = cl.get("data_tagging_opd") if isinstance(cl.get("data_tagging_opd"), dict) else {}
+    portal = (tag or {}).get("portal")
+    tagging = bool(tag) or bool(cl.get("is_tagging_opd"))
+    awalan = f"{profil}: " if profil else ""
     if role == "webmaster":
-        return "Webmaster: kelola role pengguna (sdi_role), OPD, penugasan; melihat semua tahap."
+        return "Webmaster: kelola role pengguna (sdi_role), OPD, penugasan (sdi_penugasan), arsip data terhapus; melihat semua tahap, bukan penelaah (tombol telaah tertutup)."
     if role == "admin":
         if portal in ("bps", "bappeda"):
-            return f"Pembina Data ({portal}): telaah metadata (sdi_pembina_telaah) + pemeriksaan sektoral (sdi_walidata_telaah)."
-        return "Walidata (Daerah/Pendukung): pemeriksaan sektoral (sdi_walidata_telaah), perencanaan (daftardata/metadata), penugasan."
+            return f"{awalan}Pembina Data ({portal}): telaah metadata (sdi_pembina_telaah); di sektoral tampil sebagai Pembina Data (tidak mengubah status)."
+        if portal in ("putr", "diskominfo"):
+            tingkat = "pendukung/tahap pertama" if portal == "putr" else "global/tahap kedua"
+            return f"{awalan}Walidata {'Pendukung' if portal == 'putr' else 'Daerah'} + Pembina Spasial ({tingkat}): sdi_walidata_telaah jenis=sektoral|spasial, perencanaan, penugasan."
+        if tagging:
+            return f"{awalan}Walidata Pendukung (Admin OPD {portal or ''}): telaah sektoral tingkat pertama data OPD-nya (sdi_walidata_telaah), perencanaan, penugasan OPD/data."
+        return f"{awalan}Walidata Daerah (Admin Global): telaah sektoral tingkat kedua semua OPD (pilih OPD via sdi_konteks pilih_instansi), perencanaan, e-Walidata, snapshot."
     if role == "member":
-        return "Produsen Data: entri data per wilayah (sdi_produsen_entri), dataset terbatas/tertutup, penugasan OPD (opdmember)."
+        if tagging:
+            return f"{awalan}Produsen Data OPD ({portal or ''}): entri nilai per desa (sdi_produsen_entri), rekap/snapshot, dataset tertutup; varian Wilayah/UPTD/Tematik bergantung penugasan wilayah/data (sdi_help_persona)."
+        return f"{awalan}Pengguna Data (member tanpa OPD): baca dataset terbatas; Produsen/Tertutup ditolak sampai ada penugasan OPD (sdi_penugasan jenis=opd)."
     if role == "guest":
-        return "Guest: dataset terbuka & terbatas (baca). Minta webmaster/admin menaikkan role & penugasan OPD."
+        return "Guest: dataset terbuka (baca). Minta webmaster/admin menaikkan role & penugasan OPD."
     return "Publik: hanya dataset terbuka (sdi_cari_data / sdi_data_nilai)."
 
 
@@ -338,17 +356,25 @@ async def sdi_role(ctx: Context, aksi: str, role: str | None = None, scroll: int
       "Entri nilai data oleh Produsen Data untuk satu desa/kelurahan (meniru webgrid Pengumpulan > Per Wilayah). "
       "wilayah_id = id desa/kelurahan (cari via sdi_konteks daftar_wilayah/cari_wilayah); nilai = [{id: daftar_data_id, nilai: angka} | {nama: 'nama daftar data', nilai}]. "
       "Hanya baris type 'angka' yang disimpan; baris 'formula' dihitung server; data yang sudah approved tidak ditimpa portal. "
-      "cek_saja=true → hanya mencocokkan & menampilkan rencana tanpa menyimpan. OPD mengikuti konteks/penugasan sesi.")
+      "cek_saja=true → hanya mencocokkan & menampilkan rencana tanpa menyimpan. OPD mengikuti konteks/penugasan sesi. "
+      "Halaman portal hanya memberi izin tulis kepada member ber-OPD (Produsen Data); untuk admin/webmaster tool tetap jalan tetapi mengembalikan "
+      "`peringatan_role` — pakai hanya untuk pengujian/keadaan khusus dan sebutkan peringatan itu ke pengguna.")
 async def sdi_produsen_entri(ctx: Context, wilayah_id: int, nilai: list[dict[str, Any]], cek_saja: bool = False) -> dict:
     try:
         s = await sess(ctx)
+        role_sesi = (s.claims().get("userRole") or s.member.get("role") or "").lower()
+        peringatan = None
+        if role_sesi != "member":
+            peringatan = (f"role sesi '{role_sesi}': halaman Pengumpulan > Per Wilayah portal read-only untuk admin/webmaster (getPermissionCrud); "
+                          "entri adalah tugas Produsen Data (member ber-OPD). Tool tetap mengirim save (aturan halaman dilompati) — pastikan pengguna sadar.")
         w = await _wilayah(s, wilayah_id)
         if (w.get("level_label") or "").lower() not in ("kelurahan", "desa"):
             return {"ok": False, "error": "WILAYAH_BUKAN_KELURAHAN", "message": f"wilayah {w.get('nama')} level {w.get('level_label')} — entri hanya di desa/kelurahan", "wilayah": w}
         grid = await CLIENT.call(s, "GET", f"{APP}/produsendata/webgridData/{int(wilayah_id)}")
         rows = grid.get("result") if isinstance(grid.get("result"), list) else []
         if not rows:
-            return {"ok": False, "error": "GRID_EMPTY", "message": "tidak ada daftar data untuk OPD/wilayah ini (cek konteks instansi & penugasan)", "balasan": grid.get("result"), "wilayah": w}
+            return {"ok": False, "error": "GRID_EMPTY", "message": "tidak ada daftar data untuk OPD/wilayah ini (cek konteks instansi & penugasan)", "balasan": grid.get("result"), "wilayah": w,
+                    **({"peringatan_role": peringatan} if peringatan else {})}
         by_id = {str(r[0]): r for r in rows}
         by_nama = {_norm(str(r[1])): r for r in rows}
         cocok, tak_cocok, dilewati = [], [], []
@@ -384,6 +410,8 @@ async def sdi_produsen_entri(ctx: Context, wilayah_id: int, nilai: list[dict[str
         payload_rows = list(kirim.values()) + formula_rows
         rencana = {"wilayah": {k: w.get(k) for k in ("id", "nama", "level_label", "parent_id")}, "cocok": cocok, "tak_cocok": tak_cocok, "dilewati": dilewati,
                    "formula_dihitung_ulang": [{"id": r[0], "nama": r[1]} for r in formula_rows], "baris_tersedia": len(rows)}
+        if peringatan:
+            rencana["peringatan_role"] = peringatan
         if cek_saja or not cocok:
             out = {"ok": bool(cocok), "cek_saja": True, **rencana, "daftar_data": [{"id": r[0], "nama": r[1], "nilai": r[2], "type": r[4]} for r in rows][:200]}
             if not cocok:
@@ -657,9 +685,9 @@ async def sdi_penugasan(ctx: Context, jenis: str, aksi: str = "daftar", target: 
             label = "daftar data"
         if row is None:
             if not target and target_id is None:
-                return {"ok": True, "info": f"sebutkan target {label}", "tersedia": [{"id": r.get("id"), "nama": r.get("nama"), "level_label": r.get("level_label")} for r in kandidat][:80]}
+                return {"ok": True, "info": f"sebutkan target {label}", "tersedia": [{"id": r.get("id"), "nama": r.get("nama_bersih") or r.get("nama"), "level_label": r.get("level_label")} for r in kandidat][:80]}
             return {"ok": False, "error": "TARGET_NOT_FOUND" if len(kandidat) <= 1 else "TARGET_AMBIGUOUS",
-                    "message": f"{label} '{target or target_id}' tidak ditemukan / tidak unik", "kandidat": [{"id": r.get("id"), "nama": r.get("nama"), "level_label": r.get("level_label")} for r in kandidat][:40]}
+                    "message": f"{label} '{target or target_id}' tidak ditemukan / tidak unik", "kandidat": [{"id": r.get("id"), "nama": r.get("nama_bersih") or r.get("nama"), "level_label": r.get("level_label")} for r in kandidat][:40]}
         tid = row.get("id")
         target_ringkas = {"id": tid, "nama": row.get("nama_bersih") or row.get("nama"), "level_label": row.get("level_label"), "portal": row.get("portal")}
         # --- yang sudah ditugaskan. Semantik getTags/{id} framework (crudHandler::doBrowseTags) = tag semua ANAK dari induk id

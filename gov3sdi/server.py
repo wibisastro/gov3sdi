@@ -89,21 +89,26 @@ async def run_cmd(s: UserSession, mvc: str, cmd: str, *, app: str | None = None,
                   file: dict | None = None, method: str | None = None, validate: bool = True) -> dict:
     app = app or SETTINGS.app
     spec: dict = {}
-    if validate and app == SETTINGS.app:
-        try:
-            spec, missing = catalog.validate(mvc, cmd, {"id": id, "scroll": scroll, "data": data, "fields": fields or {}, "query": query or {}, "file": file})
-        except KeyError as e:
-            known = list(catalog.get(mvc)["cmds"]) if mvc in catalog.mvcs() else []
-            return {"ok": False, "error": "CMD_UNKNOWN", "message": f"cmd '{e.args[0]}' tidak ada di katalog {mvc}", "cmd_tersedia": known}
-        if missing:
-            return {"ok": False, "error": "MISSING_VARS", "message": f"variabel wajib belum diisi untuk {mvc}.{cmd}: {', '.join(missing)}", "wajib": spec["wajib"], "opsional": spec["opsional"]}
+    if app == SETTINGS.app:
+        # spec katalog dipakai untuk method & segmen GET walau validasi dimatikan (sdi_call); hanya validasi yang opsional
+        if validate:
+            try:
+                spec, missing = catalog.validate(mvc, cmd, {"id": id, "scroll": scroll, "data": data, "fields": fields or {}, "query": query or {}, "file": file})
+            except KeyError as e:
+                known = list(catalog.get(mvc)["cmds"]) if mvc in catalog.mvcs() else []
+                return {"ok": False, "error": "CMD_UNKNOWN", "message": f"cmd '{e.args[0]}' tidak ada di katalog {mvc}", "cmd_tersedia": known}
+            if missing:
+                return {"ok": False, "error": "MISSING_VARS", "message": f"variabel wajib belum diisi untuk {mvc}.{cmd}: {', '.join(missing)}", "wajib": spec["wajib"], "opsional": spec["opsional"]}
+        elif mvc in catalog.mvcs():
+            spec = catalog.get(mvc)["cmds"].get(cmd) or {}
     m = (method or spec.get("method") or ("POST" if (data is not None or fields or file) else "GET")).upper()
     if m == "GET":
-        path = CLIENT.get_path(mvc, cmd, id=id, scroll=scroll if scroll is not None else (1 if "scroll" in spec.get("vars", []) else None), app=app)
-        if scroll is None and "scroll" in spec.get("vars", []):
-            path = CLIENT.get_path(mvc, cmd, id=id, scroll=1, app=app)
-        if scroll is None and id is None and "id" in spec.get("vars", []):
-            path = CLIENT.get_path(mvc, cmd, id=0, app=app)
+        # Segmen rute phpVB: {cmd}/{id} atau {cmd}/{scroll}/{id}. `scroll` dianggap ada bila tercatat di vars (generator)
+        # ATAU di wajib/opsional kurasi (CMD_UMUM table: 20 MVC tak terdeteksi generator) → tabel selalu 3 segmen (default scroll 1, id 0).
+        segmen = set(spec.get("vars", [])) | {v for v in (spec.get("wajib", []) + spec.get("opsional", [])) if v in ("id", "scroll")}
+        sc = scroll if scroll is not None else (1 if "scroll" in segmen else None)
+        idv = id if id is not None else (0 if (sc is not None or "id" in segmen) else None)
+        path = CLIENT.get_path(mvc, cmd, id=idv, scroll=sc, app=app)
         return await CLIENT.call(s, "GET", path, params=query or None)
     body: dict = {"cmd": cmd}
     body.update(fields or {})
