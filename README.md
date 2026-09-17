@@ -86,7 +86,7 @@ cp berkas contoh env (tidak disertakan) /etc/gov3sdi/gov3sdi.env   # isi rahasia
 set -a; . /etc/gov3sdi/gov3sdi.env; set +a
 .venv/bin/python -m gov3sdi            # http://127.0.0.1:8230/mcp  (GET /health tanpa bearer)
 .venv/bin/python -m gov3sdi.help       # http://127.0.0.1:8231/mcp  basis pengetahuan sdi_help (knowledge/)
-.venv/bin/python -m pytest tests -q    # 43 uji: 24 ujung-ke-ujung klien MCP → gov3sdi → becik tiruan (tests/fake_becik.py) + 19 basis pengetahuan/help
+.venv/bin/python -m pytest tests -q    # 48 uji: 29 ujung-ke-ujung klien MCP → gov3sdi → becik tiruan (tests/fake_becik.py) + 19 basis pengetahuan/help
 ```
 
 Uji cepat dari laptop dengan cookie sendiri (mode personal):
