@@ -89,29 +89,41 @@ async def sdi_whoami(ctx: Context) -> dict:
 
 
 def _peran(role: str | None, cl: dict, profil: str | None = None) -> str:
-    """Ringkasan persona SDI dari role + penugasan OPD sesi (rinci: sdi_help_persona; nama resmi: profil_portal/userroles.xml)."""
+    """Ringkasan persona SDI dari role + penugasan OPD sesi (rinci: sdi_help_persona; nama resmi: profil_portal/userroles.xml).
+
+    Aturan kode portal: di sektoral (walidata) admin ber-OPD selain bps = Walidata Pendukung (penelaah = id OPD), admin tanpa OPD =
+    Walidata Daerah (14), admin OPD bps = Pembina Data (42, tidak mengubah status). Telaah metadata (pembinadata): bps ATAU bappeda.
+    Telaah spasial (pembinaspasial): putr = tahap pertama (18), diskominfo = tahap kedua (14)."""
     tag = cl.get("data_tagging_opd") if isinstance(cl.get("data_tagging_opd"), dict) else {}
     portal = (tag or {}).get("portal")
     tagging = bool(tag) or bool(cl.get("is_tagging_opd"))
-    awalan = f"{profil}: " if profil else ""
     if role == "webmaster":
-        return "Webmaster: kelola role pengguna (sdi_role), OPD, penugasan (sdi_penugasan), arsip data terhapus; melihat semua tahap, bukan penelaah (tombol telaah tertutup)."
-    if role == "admin":
-        if portal in ("bps", "bappeda"):
-            return f"{awalan}Pembina Data ({portal}): telaah metadata (sdi_pembina_telaah); di sektoral tampil sebagai Pembina Data (tidak mengubah status)."
-        if portal in ("putr", "diskominfo"):
-            tingkat = "pendukung/tahap pertama" if portal == "putr" else "global/tahap kedua"
-            return f"{awalan}Walidata {'Pendukung' if portal == 'putr' else 'Daerah'} + Pembina Spasial ({tingkat}): sdi_walidata_telaah jenis=sektoral|spasial, perencanaan, penugasan."
+        teks = "Webmaster: kelola role pengguna (sdi_role), OPD, penugasan (sdi_penugasan), arsip data terhapus; melihat semua tahap, bukan penelaah (tombol telaah tertutup)."
+    elif role == "admin":
+        if portal == "bps":
+            teks = "Pembina Data (bps): telaah metadata (sdi_pembina_telaah); di sektoral tampil sebagai Pembina Data (id 42, tidak mengubah status)."
+        elif portal == "bappeda":
+            teks = "Pembina Data (bappeda): telaah metadata (sdi_pembina_telaah); di sektoral berperan Walidata Pendukung untuk data OPD-nya (sdi_walidata_telaah)."
+        elif portal in ("putr", "diskominfo"):
+            tahap = "tahap pertama/pendukung (id 18)" if portal == "putr" else "tahap kedua/global (id 14)"
+            teks = f"Walidata Pendukung ({portal}) di sektoral + Pembina Spasial {tahap} di spasial: sdi_walidata_telaah jenis=sektoral|spasial, perencanaan, penugasan OPD/data."
+        elif tagging:
+            teks = f"Walidata Pendukung (Admin OPD {portal or ''}): telaah sektoral tingkat pertama data OPD-nya (sdi_walidata_telaah), perencanaan, penugasan OPD/data."
+        else:
+            teks = "Walidata Daerah (Admin Global, penelaah 14): telaah sektoral tingkat kedua semua OPD (pilih OPD via sdi_konteks pilih_instansi), perencanaan, e-Walidata, snapshot."
+    elif role == "member":
         if tagging:
-            return f"{awalan}Walidata Pendukung (Admin OPD {portal or ''}): telaah sektoral tingkat pertama data OPD-nya (sdi_walidata_telaah), perencanaan, penugasan OPD/data."
-        return f"{awalan}Walidata Daerah (Admin Global): telaah sektoral tingkat kedua semua OPD (pilih OPD via sdi_konteks pilih_instansi), perencanaan, e-Walidata, snapshot."
-    if role == "member":
-        if tagging:
-            return f"{awalan}Produsen Data OPD ({portal or ''}): entri nilai per desa (sdi_produsen_entri), rekap/snapshot, dataset tertutup; varian Wilayah/UPTD/Tematik bergantung penugasan wilayah/data (sdi_help_persona)."
-        return f"{awalan}Pengguna Data (member tanpa OPD): baca dataset terbatas; Produsen/Tertutup ditolak sampai ada penugasan OPD (sdi_penugasan jenis=opd)."
-    if role == "guest":
-        return "Guest: dataset terbuka (baca). Minta webmaster/admin menaikkan role & penugasan OPD."
-    return "Publik: hanya dataset terbuka (sdi_cari_data / sdi_data_nilai)."
+            teks = f"Produsen Data OPD ({portal or ''}): entri nilai per desa (sdi_produsen_entri), rekap/snapshot, dataset tertutup; varian Wilayah/UPTD/Tematik bergantung penugasan wilayah/data (sdi_help_persona)."
+        else:
+            teks = "Pengguna Data (member tanpa OPD): baca dataset terbatas; Produsen/Tertutup ditolak sampai ada penugasan OPD (sdi_penugasan jenis=opd)."
+    elif role == "guest":
+        teks = "Guest: dataset terbuka (baca). Minta webmaster/admin menaikkan role & penugasan OPD."
+    else:
+        teks = "Publik: hanya dataset terbuka (sdi_cari_data / sdi_data_nilai)."
+    # awalan nama profil portal (xml/userroles.xml) hanya bila berbeda dari label dasar (hindari "Pembina Data: Pembina Data …")
+    if profil and not _norm(teks).startswith(_norm(profil)):
+        teks = f"{profil}: {teks}"
+    return teks
 
 
 @_reg("sdi_katalog", "Katalog MVC portal SDI (hasil pembacaan controller sdi-staging): menu, level akses, daftar cmd + variabel wajib/opsional. "

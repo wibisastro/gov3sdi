@@ -235,6 +235,8 @@ class KB:
         role = k.get("role")
         if role and role in (c.get("kecuali_role") or []):
             return "terpenuhi", f"dilewati untuk role {role}"
+        if role and c.get("jika_role_min") and LEVEL.get(role, -1) < LEVEL.get(_norm(c["jika_role_min"]), 99):
+            return "terpenuhi", f"dilewati: cek hanya relevan untuk role >= {c['jika_role_min']}"
         if nama == "login":
             if k.get("login") is None:
                 return ("terpenuhi", "role diketahui") if role else ("tidak_diketahui", "")

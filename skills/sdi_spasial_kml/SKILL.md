@@ -17,7 +17,7 @@ description: Data spasial SDI dari prompt — unggah KML (konversi SHP → KML d
 3. `sdi_metadata cmd=saveSpasialLingkaran data={id:<id data titik>, row:<record hasil edit>, radius:<meter>, statistikId:[<id data statistik>]}` → portal membuat formula `#id+radius+(#stat…)` dan KML lingkaran.
 4. Lihat hasil: `sdi_pembinaspasial cmd=table scroll=1 id=<wilayah_id>` lalu peta via KML.
 
-## Telaah spasial dua tahap (narasi PENELAHAAN SPASIAL — menu Kelembagaan > Spasial)
+## Telaah spasial dua tahap (narasi PENELAHAAN SPASIAL — menu Pemeriksaan > Spasial)
 - Tahap 1 **Admin Pendukung** = admin ber-tagging OPD Dinas Pertanahan dan Penataan Ruang; tahap 2 **Admin Global** = admin diskominfo (pilih OPD dulu).
 - Tingkat kabupaten/kecamatan/kelurahan = konteks wilayah (`sdi_konteks pilih_wilayah`).
 - Cek peta dulu (KML), riwayat: `sdi_pembinaspasial cmd=history id=…`.
