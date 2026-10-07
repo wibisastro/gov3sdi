@@ -1,12 +1,12 @@
 ---
 name: phpvb_deploy_push
-description: "Simpan hasil kerja app phpVB dari proyek kancil Kukar ke repo git di lebah — periksa perubahan, phpvb_periksa sampai lulus, commit dengan persetujuan, dan push ke master tanpa memaksa. Dipakai untuk commit, push, simpan ke repo, sebelum deploy ke becik, dan saat push ditolak atau bentrok. Untuk menaikkan ke server live sesudahnya pakai phpvb_deploy_pull."
+description: "Simpan hasil kerja app phpVB dari proyek kancil ke repo git-nya — periksa perubahan, phpvb_periksa sampai lulus, commit dengan persetujuan, dan push ke master tanpa memaksa. Dipakai untuk commit, push, simpan ke repo, sebelum deploy ke server live, dan saat push ditolak atau bentrok. Untuk menaikkan ke server live sesudahnya pakai phpvb_deploy_pull."
 ---
-# phpvb_deploy_push — workspace kancil ke repo lebah
+# phpvb_deploy_push — workspace kancil ke repo
 
-Proyek di `/workspace/<app>` adalah clone repo `git@redmine.cybergl.co.id:/var/git/<app>.git` (branch `master`).
+Proyek di `/workspace/<app>` adalah clone repo app (`git remote get-url origin`, branch `master`).
 `<app>` = nama folder proyek ini. Server live **tidak** membaca workspace ini — hanya repo. Jadi push adalah syarat
-setiap deploy; menaikkan ke becik sesudahnya dikerjakan skill **`phpvb_deploy_pull`**.
+setiap deploy; menaikkan ke server live sesudahnya dikerjakan skill **`phpvb_deploy_pull`**.
 
 ## Alur
 
@@ -21,7 +21,7 @@ setiap deploy; menaikkan ke becik sesudahnya dikerjakan skill **`phpvb_deploy_pu
    selesaikan bentrok bersama pengguna, lalu push lagi. **Jangan** `--force`.
 3. **Pastikan** `git log origin/master..HEAD` kosong.
 4. **Laporkan** hash yang di-push (`git log -1 --format='%h %s'`). Bila pengguna ingin hasilnya tampil di
-   `portal-sdi-instansi-contoh.go.id/<app>`, lanjutkan dengan skill `phpvb_deploy_pull`.
+   portal live (`$DEPLOY_URL/<app>`), lanjutkan dengan skill `phpvb_deploy_pull`.
 
 ## Galat yang sering muncul
 
@@ -35,4 +35,4 @@ setiap deploy; menaikkan ke becik sesudahnya dikerjakan skill **`phpvb_deploy_pu
 
 - Jangan `git push --force`; jangan mengubah commit yang sudah di-push (`commit --amend`, `rebase` atas riwayat lama).
 - Jangan meng-commit kredensial atau berkas hasil build yang tidak perlu.
-- Jangan mengganti `git remote` (host git = `redmine.cybergl.co.id`, bukan `lebah.gov3.id`).
+- Jangan mengganti `git remote`; host git ditetapkan admin (lihat AGENTS.md proyek).
