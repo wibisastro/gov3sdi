@@ -1,6 +1,6 @@
 ---
 name: sdi_mulai
-description: Orientasi wajib sebelum operasi apa pun di portal SDI lewat MCP gov3sdi — cek identitas & role, konteks wilayah/instansi, temukan MVC/cmd yang tepat, aturan berperilaku seperti pengguna portal. Rujukan proses bisnis: wiki lebah project sdi halaman Narasi.
+description: "Orientasi wajib sebelum operasi apa pun di portal SDI lewat MCP gov3sdi — cek identitas & role, konteks wilayah/instansi, temukan MVC/cmd yang tepat, aturan berperilaku seperti pengguna portal. Rujukan proses bisnis: wiki lebah project sdi halaman Narasi."
 ---
 # sdi_mulai — orientasi portal SDI via gov3sdi
 
