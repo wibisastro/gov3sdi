@@ -42,7 +42,8 @@ URL, dan jangan menambah opsi ssh apa pun. Kunci ini hanya meloloskan perintah d
      git). Laporkan ke pengguna; jangan mencoba nama lain.
 3. **Init (sekali).** Minta persetujuan pengguna — langkah ini membuat basis data dan user MySQL baru — lalu
    `$DEPLOY_SSH init:<app>`. Keluaran berurutan `== 1.` sampai `== selesai`; password tidak pernah tampil (dan jangan
-   pernah diminta/dicari). Aman diulang: bagian yang sudah ada dilewati. Init sudah berisi clone terbaru, jadi
+   pernah diminta/dicari). Init juga menyalin tabel framework (`member`, `instansi`, `wilayah`, `kementerian`,
+   `options`) ke DB app — akun login sama dengan portal. Aman diulang: bagian yang sudah ada dilewati. Init sudah berisi clone terbaru, jadi
    lanjut ke langkah 5.
 4. **Pull:** `$DEPLOY_SSH pull:<app>` → hash lama → baru dan daftar `sql/` yang berubah.
 5. **Migrasi SQL — tidak pernah otomatis.**
@@ -73,6 +74,7 @@ URL, dan jangan menambah opsi ssh apa pun. Kunci ini hanya meloloskan perintah d
 | `Already up to date` padahal baru push | commit belum sampai ke repo — kerjakan `phpvb_deploy_push`, jangan ulang pull |
 | `Not possible to fast-forward` / `diverged` | ada ubahan langsung di server; **jangan** dipaksa — laporkan ke admin |
 | `... tidak ada (harus sudah ke-pull lewat commit)` | berkas sql belum di-commit/push/pull |
+| `Table '<app>_staging.member' doesn't exist` (atau `instansi`/`wilayah`/`options`) di halaman app | tabel framework belum ada di DB app — jalankan `$DEPLOY_SSH init:<app>` lagi (idempoten; menyalin tabel framework dari DB rujukan) |
 | `Permission denied (publickey)` / host key | kunci/known_hosts kontainer bermasalah — laporkan ke admin |
 
 ## Larangan
