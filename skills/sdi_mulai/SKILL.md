@@ -17,9 +17,32 @@ Sumber kebenaran proses bisnis = wiki `lebah.gov3.id/projects/sdi/wiki/Narasi` (
    - `class` `is-primary`/`is-info`/`success` = sukses (baca `notification`, `id`) — padanan notifikasi "Update Berhasil"/"Tagging Berhasil"/"Webgrid berhasil" di portal.
    - `is-danger`/`danger`/`warning` = gagal — tampilkan `notification` apa adanya (`Unauthorized: …` = role tidak cukup, `NotLogin`, `AccessDenied: …`).
    - `MISSING_VARS` = lengkapi variabel yang disebut; `CMD_UNKNOWN` = lihat `cmd_tersedia`.
-6. Perilaku: sebelum menulis (add/update/del/save/approval/setTag/ubah role/snapshot) ringkas rencana ke pengguna dan minta konfirmasi,
-   kecuali pengguna sudah menyatakan eksekusi langsung. Jangan menaikkan hak sendiri; jangan memakai `sdi_call` untuk
-   melompati aturan halaman. Laporkan hasil dengan id/nama record dan kalimat notifikasi portal.
+6. Perilaku: sebelum menulis (add/update/del/save/approval/setTag/ubah role/snapshot) ringkas rencana ke pengguna dan minta konfirmasi
+   lewat dialog tool `question` (Pola A di bawah), kecuali pengguna sudah menyatakan eksekusi langsung. Jangan menaikkan hak sendiri;
+   jangan memakai `sdi_call` untuk melompati aturan halaman. Laporkan hasil dengan id/nama record dan kalimat notifikasi portal.
+
+## Dialog interaktif (tool `question` gov3code)
+
+MCP gov3sdi tidak bisa bertanya — ia hanya mengembalikan data. Yang memunculkan dialog pilihan di kancil adalah agen lewat tool `question`
+(`questions[]`; tiap item: `question`, `header` ≤ 30 karakter, `options[]` = `{label 1–5 kata, description}` — description wajib; `multiple` bila boleh > 1).
+Jawaban kembali sebagai **label** yang dipilih, bukan id. Opsi "Type your own answer" selalu ada dan tidak bisa dimatikan.
+Isi dialog diambil dari balasan gov3sdi: `cek_saja=true`, `detail`/`edit`, `kandidat`/`tersedia`/`boleh`, `sdi_katalog` + `sdi_fields`.
+
+- **Pola A — konfirmasi tulis** (del/update/add/approval/setTag/unSetTag/ubah role/snapshot). Satu pertanyaan, `header="Konfirmasi <aksi>"`; teks pertanyaan menyebut
+  nama record, id, wilayah, nilai lama→baru. Opsi `Ya, <aksi>` (description = cmd/tool yang akan dikirim) dan `Batal` (description = "tidak mengubah apa pun").
+  Lanjut **hanya** bila jawaban persis sama dengan label `Ya, <aksi>`. Jawaban bebas ("ok", "lanjut", "y") → tanya ulang, jangan ditafsirkan sebagai ya.
+  Tool gagal / dialog ditutup → anggap batal, laporkan, jangan ulangi tanpa diminta.
+- **Pola B — pilih dari kandidat** (pengganti "tanya mana yang dimaksud"). Berlaku untuk balasan yang memuat daftar: `kandidat`/`tersedia`
+  (TARGET_AMBIGUOUS, PENGGUNA_AMBIGUOUS, WILAYAH_UNKNOWN, INSTANSI_UNKNOWN), `sdi_cari_data` > 1 hasil, `daftar_wilayah`, `daftar_data` pada `tak_cocok`, `boleh` pada ROLE_FORBIDDEN.
+  Label = `<nama> (<id>)` — id ditanam di label karena jawaban kembali sebagai label; description = atribut pembeda (OPD, satuan, level, email).
+  Maks ±8 opsi; lebih dari itu persempit pencarian dulu. Agen **tidak boleh** memilih sendiri bila ambigu.
+- **Pola C — form add/update** (field wajib saja). `sdi_katalog mvc=…` (variabel `wajib`) + `sdi_fields mvc=…` → satu panggilan `question`:
+  field `select` → opsi langsung dari `options` (mis. `ref_satuan.rekap`: akumulasi / rata-rata / formula); teks/angka → 1–2 contoh sebagai opsi, nilai sebenarnya lewat jawaban bebas.
+  Maks 4 pertanyaan per panggilan (= 4 tab di kancil); field opsional ditawarkan sesudahnya; tutup dengan Pola A sebelum `add`/`update`.
+- **Pola D — enum parameter tool komposit.** `review`/`tipe` approved|rejected, `jenis` sektoral|spasial, `level` kabupaten|kecamatan|kelurahan,
+  `sifat` terbuka|terbatas|tertutup, `role_baru` (opsi dari matriks/`boleh`), `hanya_rekap` ("Rekap & snapshot" / "Rekap saja"). Opsi tetap, description singkat per opsi.
+- **Tanpa dialog:** perintah yang sudah eksplisit ("langsung hapus id 5"), daftar panjang (cari dulu), entri banyak nilai (jalur Excel → `cek_saja` → Pola A sekali).
+- **Fallback:** bila tool `question` tidak ada di sesi, lakukan hal yang sama lewat teks — tampilkan opsi bernomor dan tunggu jawaban; aturan "lanjut hanya bila jawaban tegas" tetap berlaku.
 
 Peta narasi → skill: PENGUBAHAN ROLE *, PENUGASAN OPD/WILAYAH/DATA, SEKRETARIAT - MONITORING → `sdi_webmaster_role`;
 INPUT DATA *, HITUNG REKAP - SNAPSHOT → `sdi_produsen_entri`; PENELAAHAN WALIDATA PENDUKUNG/DAERAH → `sdi_walidata_pemeriksaan`;

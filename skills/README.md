@@ -6,6 +6,12 @@ Pasang di venue kancil: salin folder-folder ini ke `workspace/<slug>/.opencode/s
 dan berperilaku seperti pengguna menjalankan portal: cek identitas/role dulu, konfirmasi sebelum menulis,
 laporkan balasan portal apa adanya.
 
+Konvensi dialog (`question` gov3code, #10997): konfirmasi tulis, pilihan kandidat, form field wajib, dan enum parameter
+ditampilkan sebagai dialog pilihan di kancil lewat tool `question` — pola A–D lengkap di `sdi_mulai`, tiap skill penulis
+membawa aturan minimalnya sendiri. Jawaban kembali sebagai *label* (bukan id), maka label kandidat = `<nama> (<id>)`; aksi
+tulis berjalan hanya bila jawaban *persis* label `Ya, <aksi>` (jawaban bebas → tanya ulang; dialog ditutup → batal). Bila
+tool `question` tidak ada di sesi (lihat prasyarat runbook), skill jatuh ke teks: opsi bernomor + tunggu jawaban tegas.
+
 | Skill | Peran | Inti |
 |---|---|---|
 | `sdi_mulai` | semua | orientasi: whoami, konteks, katalog, aturan umum |

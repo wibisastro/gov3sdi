@@ -5,7 +5,9 @@ description: Menjawab permintaan data dari prompt ("tampilkan data stunting 3 ta
 # sdi_kueri_data
 
 1. Kata kunci: ambil istilah inti (mis. "stunting"). `sdi_cari_data kata_kunci="stunting"` (default sifat terbuka = katalog DCAT publik).
-   - Banyak hasil → tampilkan judul + OPD + satuan, tanya mana yang dimaksud; hasil kosong → coba sinonim atau `sifat=terbatas|tertutup` (butuh login/role).
+   - Hasil > 1 → dialog pilih lewat tool `question` (Pola B `sdi_mulai`): label `<judul> (<id>)`, description = OPD + satuan; jangan memilih sendiri.
+     Hasil > 8 → jangan buat dialog, minta kata kunci tambahan (OPD/tema) lalu cari ulang. Tanpa tool `question` → daftar bernomor lewat teks.
+   - Hasil kosong → coba sinonim atau `sifat=terbatas|tertutup` (butuh login/role).
 2. Rentang tahun: "3 tahun terakhir" → `tahun_dari = tahun_terbesar_tersedia - 2` (lihat `tahun_tersedia` di balasan pertama, bukan tahun kalender).
 3. `sdi_data_nilai daftar_data_id=<id> tahun_dari=… tahun_sampai=… level=kabupaten|kecamatan|kelurahan wilayah="<nama>"`.
    - Sumber `dcat/data` (terbuka) memberi level, kode_wilayah, wilayah, tahun, nilai; sumber `dataset/detail` (bukan terbuka) per kecamatan.
