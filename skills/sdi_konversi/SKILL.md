@@ -5,7 +5,7 @@ description: Arah sebaliknya & format lain — unduh data dari portal (tool grat
 # sdi_konversi — konversi format lewat MCP berbayar (terpisah)
 
 Rencana §1#10 (tiket uji M). Yang gratis & sudah ada: unduh dari portal (`sdi_dcat cmd=csv|xlsx id=`, `sdi_terbuka` csv/xls, `sdi_kueri_kirim`), unggah ke kambing (MCP kambing `upload_file`),
-pembaca xlsx/csv/json/xml (sdi_bulk). Yang berbayar: **konversi antar format** dan **pembaca khusus** (`baca_shp`, `baca_pdf_tabel`) di MCP terpisah (nama kerja `gov3konversi`, pesut; billing tertanam di MCP).
+pembaca xlsx/csv/json/xml (gov3bulk). Yang berbayar: **konversi antar format** dan **pembaca khusus** (`baca_shp`, `baca_pdf_tabel`) di MCP terpisah (nama kerja `gov3konversi`, pesut; billing tertanam di MCP).
 
 1. Cek MCP berbayar ada di sesi (tool berawalan `konversi_`/`baca_shp`…). Tidak ada → jelaskan: "konversi <dari>→<ke> adalah layanan berbayar yang belum terpasang di venue ini; minta admin venue mengaktifkan MCP konversi" dan berhenti (M.4). Jangan mencoba mengonversi sendiri lewat skrip.
 2. Sumber: berkas portal (unduh dulu lewat tool gratis → simpan ke workspace `sdi/.impor/<stamp>/`) atau berkas kambing (`download_file`).

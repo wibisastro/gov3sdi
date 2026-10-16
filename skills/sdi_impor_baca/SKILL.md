@@ -1,8 +1,8 @@
 ---
 name: sdi_impor_baca
-description: Langkah 2 entri massal — baca berkas hasil unduhan di workspace dengan tool MCP sdi_bulk per format (baca_xlsx / baca_csv / baca_json / baca_xml) menjadi tabel seragam (kolom, profil, 10 baris pratinjau) tanpa memasukkan seluruh isi ke percakapan; sheet/header/pemisah ditanyakan hanya bila tebakan gagal.
+description: Langkah 2 entri massal — baca berkas hasil unduhan di workspace dengan tool MCP gov3bulk per format (baca_xlsx / baca_csv / baca_json / baca_xml) menjadi tabel seragam (kolom, profil, 10 baris pratinjau) tanpa memasukkan seluruh isi ke percakapan; sheet/header/pemisah ditanyakan hanya bila tebakan gagal.
 ---
-# sdi_impor_baca — berkas → tabel seragam (MCP sdi_bulk)
+# sdi_impor_baca — berkas → tabel seragam (MCP gov3bulk)
 
 Tiket uji I. Masukan: path relatif workspace dari `sdi_impor_unduh` (mis. `sdi/.impor/20261016-1200/stunting_2025.xlsx`).
 

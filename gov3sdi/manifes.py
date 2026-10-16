@@ -1,9 +1,9 @@
 """Tool sdi_manifes — kontrak API satu MVC dari artefak portal (`GET /{app}/{mvc}/artefak/manifes`).
 
 phpVB v5.1.9 menerbitkan manifest tiap MVC (berkas `view/{mvc}/manifest.md`, blok ```json manifest```: per cmd `method`,
-`uri`, `wajib[]`, `body` contoh, `balasan`, dan — untuk cmd tulis massal — `baris` {kolom[], wajib[], tahun|sumber}).
+`uri`, `wajib[]`, `body` contoh, `balasan`, dan — untuk cmd tulis massal — `baris` {kolom[], wajib[], kelompok, tahun|sumber, ubah_bila}).
 Tool ini mengembalikan bagian cmd yang diminta apa adanya: agen meneruskannya sebagai argumen `manifest` ke pengemas
-`sdi_bulk kemas` (rencana/sdi-impor-opendata.md §2.3) sehingga field wajib/opsional dan bentuk baris payload dibaca dari
+`gov3bulk kemas` (rencana/sdi-impor-opendata.md §2.3) sehingga field wajib/opsional dan bentuk baris payload dibaca dari
 kontrak portal, bukan dikodekan di MCP. Cmd `artefak` bukan cmd katalog, karena itu tool generik `sdi_<mvc>` menolaknya
 (CMD_UNKNOWN) dan dibutuhkan tool ini. Akses mengikuti authenticate() konstruktor MVC yang bersangkutan.
 """
@@ -64,9 +64,9 @@ def urai_manifes(hasil: dict, mvc: str, cmd: str | None) -> dict:
 @_reg("sdi_manifes",
       "Kontrak API satu MVC dari artefak portal (GET /sdi/{mvc}/artefak/manifes; berkas view/{mvc}/manifest.md phpVB v5.1.9). "
       "Tanpa cmd = ringkasan semua cmd (method, uri, wajib, ringkas) + auth/pola/alur; dengan cmd = bagian cmd itu apa adanya: "
-      "method, uri, wajib[], opsional[], body (contoh payload), balasan, dan `baris` {kolom[], wajib[], tahun|sumber} untuk cmd tulis "
+      "method, uri, wajib[], opsional[], body (contoh payload), balasan, dan `baris` {kolom[], wajib[], kelompok, tahun|sumber, ubah_bila} untuk cmd tulis "
       "massal (saveWebgrid, saveWebgridKabupaten, produsendata save). Hasil `cmd` diteruskan sebagai argumen `manifest` ke pengemas "
-      "sdi_bulk kemas (entri massal dari berkas; skill sdi_impor_petakan) — semua field yang diminta endpoint wajib. "
+      "gov3bulk kemas (entri massal dari berkas; skill sdi_impor_petakan) — semua field yang diminta endpoint wajib. "
       "Berbeda dari sdi_katalog (hasil pembacaan kode oleh generator): manifest adalah kontrak yang diterbitkan portal itu sendiri.")
 async def sdi_manifes(ctx: Context, mvc: str, cmd: str | None = None, app: str | None = None) -> dict:
     try:

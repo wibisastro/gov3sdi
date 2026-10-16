@@ -13,7 +13,7 @@ Aturan dialog: lanjut hanya bila jawaban **persis** label `Ya, …`; jawaban beb
 3. Nilai:
    - Dari prompt: `nilai=[{nama:"…", nilai:…}]` atau dengan `id` daftar data.
    - Dari Excel kecil (1 desa, ≤ 50 baris): `sdi_excel_baca file={name, base64|url}` → tunjukkan kolom; petakan kolom nama/id dan nilai.
-   - **Berkas besar / > 1 desa / banyak tahun / csv-json-xml** (berkas diunggah ke kambing `SDI/impor/`): pakai alur entri massal `sdi_impor_unduh` → `sdi_impor_baca` → `sdi_impor_petakan` → `sdi_impor_tulis` (MCP sdi_bulk mengemas payload persis `webgridData`/`saveWebgrid` berdasarkan manifest portal; tulis tetap lewat tool ini/`sdi_perdataset`).
+   - **Berkas besar / > 1 desa / banyak tahun / csv-json-xml** (berkas diunggah ke kambing `SDI/impor/`): pakai alur entri massal `sdi_impor_unduh` → `sdi_impor_baca` → `sdi_impor_petakan` → `sdi_impor_tulis` (MCP gov3bulk mengemas payload persis `webgridData`/`saveWebgrid` berdasarkan manifest portal; tulis tetap lewat tool ini/`sdi_perdataset`).
 4. `sdi_produsen_entri wilayah_id=<id> nilai=[…] cek_saja=true` → tampilkan `cocok` (lama→baru), `tak_cocok`, `dilewati` (formula dihitung server).
    Tiap item `tak_cocok` → dialog pilih (Pola B) dari `daftar_data` yang mirip: label `<nama> (<id>)`, description = nilai sekarang + type, plus opsi `Lewati`; ulangi `cek_saja` sampai bersih.
    Lalu dialog konfirmasi (Pola A) `header="Konfirmasi simpan"`: desa (id), tahun aktif, n nilai lama→baru; opsi `Ya, simpan` (description = `sdi_produsen_entri wilayah_id=… nilai=[…]`) / `Batal`.

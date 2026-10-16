@@ -17,7 +17,7 @@ tool `question` tidak ada di sesi (lihat prasyarat runbook), skill jatuh ke teks
 | `sdi_mulai` | semua | orientasi: whoami, konteks, katalog, aturan umum |
 | `sdi_webmaster_role` | webmaster/admin | ubah role pengguna (`sdi_role`), penugasan OPD/wilayah/data (`sdi_penugasan`), monitoring petugas (`sdi_sekretariat`) |
 | `sdi_produsen_entri` | member ber-OPD (Produsen Data); admin/webmaster hanya uji (`peringatan_role`) | entri nilai per desa dari prompt/Excel → Hitung Rekap → Snapshot (`sdi_rekap_snapshot`) |
-| `sdi_impor_unduh` → `sdi_impor_baca` → `sdi_impor_petakan` → `sdi_impor_tulis` | member ber-OPD (Produsen Data) | entri massal dari berkas open data (xlsx/csv/json/xml) di kambing `SDI/impor/`: unduh (MCP kambing) → baca (MCP `sdi_bulk` stdio) → kemas payload persis endpoint berdasarkan manifest (`sdi_manifes`) + acuan portal → tulis lewat `sdi_produsendata`/`sdi_perdataset`; field wajib kosong → konfirmasi "data tidak lengkap" |
+| `sdi_impor_unduh` → `sdi_impor_baca` → `sdi_impor_petakan` → `sdi_impor_tulis` | member ber-OPD (Produsen Data) | entri massal dari berkas open data (xlsx/csv/json/xml) di kambing `SDI/impor/`: unduh (MCP kambing) → baca (MCP `gov3bulk` stdio) → kemas payload persis endpoint berdasarkan manifest (`sdi_manifes`) + acuan portal → tulis lewat `sdi_produsendata`/`sdi_perdataset`; field wajib kosong → konfirmasi "data tidak lengkap" |
 | `sdi_konversi` | semua | konversi format / pembaca khusus (shp, pdf) lewat MCP berbayar terpisah — konfirmasi biaya dulu |
 | `sdi_walidata_pemeriksaan` | admin (Walidata Pendukung → Walidata Daerah) | periksa & setujui/tolak data sektoral berjenjang (`sdi_walidata_telaah jenis=sektoral`) |
 | `sdi_pembina_telaah` | admin (Pembina Data bps/bappeda) | telaah metadata + saran |
