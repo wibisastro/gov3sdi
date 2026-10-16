@@ -73,11 +73,12 @@ class Settings:
     # jadi butuh key ADMIN Redmine; pengguna harus sudah terdaftar di lebah dan anggota proyek home instansinya (403 → LEBAH_BUKAN_ANGGOTA).
     lebah_url: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_URL").rstrip("/"))
     lebah_admin_key: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_ADMIN_KEY"))
-    lebah_proyek: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK", "sdi-instansi-contoh"))
-    # Pola identifier proyek per instansi; {portal} = slug OPD (kementerian.portal). Proyek tak ada → lebah_proyek.
-    lebah_proyek_pola: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_POLA", "sdi-instansi-contoh-{portal}"))
-    # Proyek tiket development (tujuan=mvc); kosong = proyek instansi/default
-    lebah_proyek_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_DEV"))
+    # Home project instansi di lebah = SLUG instansi (satu konvensi dengan akun kambing): kabupaten `instansi-contoh` (lebah.gov3.id/projects/instansi-contoh),
+    # OPD = slug OPD lewat pola {portal}; proyek OPD tak ada → lebah_proyek (kabupaten).
+    lebah_proyek: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK", "instansi-contoh"))
+    lebah_proyek_pola: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_POLA", "{portal}"))
+    # Proyek tiket development (tujuan=mvc) — proyek SDI, bukan home instansi; kosong = jatuh ke proyek instansi/default
+    lebah_proyek_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_DEV", "sdi-instansi-contoh"))
     lebah_tracker_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_TRACKER_DEV", "Task"))  # proyek sdi/sdi-instansi-contoh hanya punya Task & Support (#11017)
 
     @property
