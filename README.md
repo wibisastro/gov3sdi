@@ -61,8 +61,8 @@ Audit satu baris JSON per pertukaran/panggilan di logger `gov3sdi.audit` (email,
 Katalog dibangun otomatis dari controller: `python3 tools/gen_catalog.py <path sdi-staging> > gov3sdi/catalog.json`,
 lalu dianotasi di `gov3sdi/curated.py` (deskripsi, variabel wajib, matriks role). Regenerasi tiap kali controller berubah.
 
-Tujuan kirim hasil kueri (env, lihat `berkas contoh env (tidak disertakan)`): `GOV3SDI_KAMBING_URL/USER/PASS` (+ `GOV3SDI_KAMBING_AKUN` JSON per
-instansi, `GOV3SDI_KAMBING_PENGGUNA` email→login), `GOV3SDI_LEBAH_URL/API_KEY`, `GOV3SDI_LEBAH_PROYEK` (default `sdi-instansi-contoh`),
+Tujuan kirim hasil kueri (env, lihat `berkas contoh env (tidak disertakan)`): `GOV3SDI_KAMBING_URL/USER/PASS` (akun kabupaten `instansi-contoh`; satu akun per
+instansi bernama slug-nya, OPD lewat `GOV3SDI_KAMBING_AKUN` JSON; `GOV3SDI_KAMBING_PENGGUNA` email→login), `GOV3SDI_LEBAH_URL/API_KEY`, `GOV3SDI_LEBAH_PROYEK` (default `sdi-instansi-contoh`),
 `GOV3SDI_LEBAH_PROYEK_POLA` (`sdi-instansi-contoh-{portal}`), `GOV3SDI_LEBAH_SWITCH_USER`. Kosong = tujuan itu dimatikan (tool membalas
 `*_TIDAK_DIKONFIGURASI` dan menawarkan jalur lain).
 

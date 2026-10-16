@@ -44,12 +44,14 @@ class Kambing:
             raise KirimError("KAMBING_TIDAK_DIKONFIGURASI", "GOV3SDI_KAMBING_URL / GOV3SDI_KAMBING_USER kosong — pengiriman ke kambing dimatikan; tawarkan tiket lebah")
 
     @classmethod
-    def untuk(cls, portal: str | None) -> tuple["Kambing", str]:
-        """Akun kambing untuk instansi (peta GOV3SDI_KAMBING_AKUN) atau default. Kembalikan (klien, sumber_akun)."""
+    def untuk(cls, portal: str | None) -> tuple["Kambing", str, bool]:
+        """Akun kambing = satu per instansi, nama akun = slug instansi (kabupaten: GOV3SDI_KAMBING_USER, mis. `instansi-contoh`;
+        OPD: peta GOV3SDI_KAMBING_AKUN {portal: {user, pass}}). OPD tanpa akun → akun kabupaten (fallback).
+        Kembalikan (klien, keterangan_akun, akun_milik_instansi)."""
         akun = SETTINGS.kambing_akun.get(portal or "") if portal else None
         if isinstance(akun, dict) and akun.get("user"):
-            return cls(str(akun["user"]), str(akun.get("pass") or ""), akun.get("url")), f"akun instansi {portal}"
-        return cls(SETTINGS.kambing_user, SETTINGS.kambing_pass), "akun default"
+            return cls(str(akun["user"]), str(akun.get("pass") or ""), akun.get("url")), f"akun instansi {akun['user']}", True
+        return cls(SETTINGS.kambing_user, SETTINGS.kambing_pass), f"akun kabupaten {SETTINGS.kambing_user}" + (f" (OPD {portal} belum punya akun)" if portal else ""), portal is None
 
     def _dav(self, path: str) -> str:
         return f"{self.url}/remote.php/dav/files/{quote(self.user)}/" + "/".join(quote(p) for p in path.strip("/").split("/"))

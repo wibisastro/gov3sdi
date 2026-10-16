@@ -58,9 +58,10 @@ class Settings:
     # Umur hasil kueri di memori (detik) untuk sdi_kueri_kirim
     kueri_simpan_detik: int = field(default_factory=lambda: int(_env("GOV3SDI_KUERI_SIMPAN_DETIK", "1800")))
 
-    # --- kambing (Nextcloud): tujuan berkas hasil besar. Akun per instansi: JSON {"<portal_opd>": {"user": "...", "pass": "..."}}; fallback akun default.
+    # --- kambing (Nextcloud): tujuan berkas hasil besar. Satu akun per instansi, nama akun = slug instansi:
+    # kabupaten = GOV3SDI_KAMBING_USER (mis. instansi-contoh); OPD = JSON {"<portal_opd>": {"user": "<slug>", "pass": "..."}}; OPD tanpa akun → akun kabupaten.
     kambing_url: str = field(default_factory=lambda: _env("GOV3SDI_KAMBING_URL").rstrip("/"))
-    kambing_user: str = field(default_factory=lambda: _env("GOV3SDI_KAMBING_USER"))
+    kambing_user: str = field(default_factory=lambda: _env("GOV3SDI_KAMBING_USER", "instansi-contoh"))
     kambing_pass: str = field(default_factory=lambda: _env("GOV3SDI_KAMBING_PASS"))
     kambing_akun: dict = field(default_factory=lambda: _json("GOV3SDI_KAMBING_AKUN"))
     # Peta email pengguna kancil → login Nextcloud (share berkas non-Terbuka ke penanya). JSON {"email": "login"}.
