@@ -147,12 +147,11 @@ STORE = SessionStore(SETTINGS.session_ttl)
 
 
 def _looks_not_login(status: int, body: Any) -> bool:
-    if status == 401:
-        return True
-    if isinstance(body, dict):
-        n = str(body.get("notification") or "")
-        return n.startswith("NotLogin")
-    return False
+    """phpVB membalas 401 lewat $doc->responseAuth() untuk SEMUA error konstruktor (NotLogin, Unauthorized role,
+    AccessDenied gerbang MVC) — hanya notifikasi "NotLogin: ..." yang berarti sesi ditolak dan layak tukar ulang."""
+    if isinstance(body, dict) and body.get("notification"):
+        return str(body["notification"]).startswith("NotLogin")
+    return status == 401
 
 
 def _parse_body(response: httpx.Response) -> Any:
