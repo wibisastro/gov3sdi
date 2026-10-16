@@ -68,17 +68,17 @@ class Settings:
     kambing_pengguna: dict = field(default_factory=lambda: _json("GOV3SDI_KAMBING_PENGGUNA"))
     kambing_folder: str = field(default_factory=lambda: _env("GOV3SDI_KAMBING_FOLDER", "SDI").strip("/"))
 
-    # --- lebah (Redmine): komentar tiket / berkas proyek / tiket baru / tiket spek MVC
+    # --- lebah (Redmine): komentar tiket / berkas proyek / tiket baru / tiket spek MVC.
+    # TIDAK ada akun layanan: setiap tulisan SELALU atas nama pengguna kancil (X-Redmine-Switch-User, pola mcp_lebah_hitl #10734),
+    # jadi butuh key ADMIN Redmine; pengguna harus sudah terdaftar di lebah dan anggota proyek home instansinya (403 → LEBAH_BUKAN_ANGGOTA).
     lebah_url: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_URL").rstrip("/"))
-    lebah_api_key: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_API_KEY"))
+    lebah_admin_key: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_ADMIN_KEY"))
     lebah_proyek: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK", "sdi-instansi-contoh"))
     # Pola identifier proyek per instansi; {portal} = slug OPD (kementerian.portal). Proyek tak ada → lebah_proyek.
     lebah_proyek_pola: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_POLA", "sdi-instansi-contoh-{portal}"))
     # Proyek tiket development (tujuan=mvc); kosong = proyek instansi/default
     lebah_proyek_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_DEV"))
     lebah_tracker_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_TRACKER_DEV", "Feature"))
-    # Posting atas nama penanya (X-Redmine-Switch-User; butuh API key admin). Login dicari dari email.
-    lebah_switch_user: bool = field(default_factory=lambda: _env("GOV3SDI_LEBAH_SWITCH_USER", "0") in ("1", "true", "yes"))
 
     @property
     def app_base(self) -> str:

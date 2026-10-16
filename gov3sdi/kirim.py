@@ -108,14 +108,43 @@ class Kambing:
 # ---------------------------------------------------------------- lebah (Redmine)
 
 class Lebah:
-    def __init__(self, switch_user: str | None = None):
+    """Klien Redmine yang SELALU bertindak atas nama pengguna kancil (X-Redmine-Switch-User + key admin).
+    Tidak ada mode akun layanan: tanpa login pengguna → tidak bisa menulis."""
+
+    def __init__(self, switch_user: str):
         self.url = SETTINGS.lebah_url
-        self.key = SETTINGS.lebah_api_key
+        self.key = SETTINGS.lebah_admin_key
         if not self.url or not self.key:
-            raise KirimError("LEBAH_TIDAK_DIKONFIGURASI", "GOV3SDI_LEBAH_URL / GOV3SDI_LEBAH_API_KEY kosong — pengiriman ke lebah dimatikan")
-        self.headers = {"X-Redmine-API-Key": self.key, "Accept": "application/json"}
-        if switch_user:
-            self.headers["X-Redmine-Switch-User"] = switch_user
+            raise KirimError("LEBAH_TIDAK_DIKONFIGURASI", "GOV3SDI_LEBAH_URL / GOV3SDI_LEBAH_ADMIN_KEY kosong — pengiriman ke lebah dimatikan")
+        if not (switch_user or "").strip():
+            raise KirimError("LEBAH_PENGGUNA_TIDAK_ADA", "login lebah pengguna tidak diketahui — tidak ada akun layanan untuk menulis atas nama orang lain")
+        self.switch_user = switch_user.strip()
+        self.headers = {"X-Redmine-API-Key": self.key, "Accept": "application/json", "X-Redmine-Switch-User": self.switch_user}
+
+    @classmethod
+    async def untuk(cls, email: str) -> "Lebah":
+        """Cari login Redmine dari email pengguna kancil (key admin), lalu klien yang berimpersonasi login itu."""
+        if not SETTINGS.lebah_url or not SETTINGS.lebah_admin_key:
+            raise KirimError("LEBAH_TIDAK_DIKONFIGURASI", "GOV3SDI_LEBAH_URL / GOV3SDI_LEBAH_ADMIN_KEY kosong — pengiriman ke lebah dimatikan")
+        email = (email or "").strip().lower()
+        if not email:
+            raise KirimError("LEBAH_PENGGUNA_TIDAK_ADA", "email pengguna kancil tidak ada di sesi")
+        try:
+            async with _client() as c:
+                r = await c.get(f"{SETTINGS.lebah_url}/users.json", params={"name": email, "limit": 10, "status": 1},
+                                headers={"X-Redmine-API-Key": SETTINGS.lebah_admin_key, "Accept": "application/json"})
+        except httpx.HTTPError as e:
+            raise KirimError("LEBAH_TIDAK_TERJANGKAU", f"gagal menghubungi lebah {SETTINGS.lebah_url}: {e.__class__.__name__}: {e}")
+        if r.status_code != 200:
+            raise KirimError("LEBAH_GAGAL", f"GET /users.json → HTTP {r.status_code} (key admin tidak sah?)", r.text[:300])
+        try:
+            users = (r.json() or {}).get("users") or []
+        except ValueError:
+            users = []
+        login = next((str(u.get("login")) for u in users if str(u.get("mail", "")).lower() == email or str(u.get("login", "")).lower() == email), None)
+        if not login:
+            raise KirimError("LEBAH_PENGGUNA_TIDAK_ADA", f"{email} belum terdaftar/aktif di lebah — minta admin lebah membuat akun & menjadikannya anggota proyek home instansi (lihat #11017)")
+        return cls(login)
 
     async def _req(self, method: str, path: str, *, json_body: Any = None, content: bytes | None = None, params: dict | None = None, ok=(200, 201, 204)) -> Any:
         h = dict(self.headers)
@@ -128,11 +157,9 @@ class Lebah:
             raise KirimError("LEBAH_TIDAK_TERJANGKAU", f"gagal menghubungi lebah {self.url}: {e.__class__.__name__}: {e}")
         if r.status_code == 404:
             return None
-        if r.status_code == 412 and "X-Redmine-Switch-User" in h:
-            # pengguna tidak dikenal/aktif di Redmine → ulangi sebagai akun layanan
-            h.pop("X-Redmine-Switch-User")
-            self.headers.pop("X-Redmine-Switch-User", None)
-            return await self._req(method, path, json_body=json_body, content=content, params=params, ok=ok)
+        if r.status_code in (403, 412):
+            # 412 = login switch-user tidak dikenal/nonaktif; 403 = bukan anggota proyek / role tidak boleh
+            raise KirimError("LEBAH_BUKAN_ANGGOTA", f"{self.switch_user} tidak boleh {method} {path} di lebah (HTTP {r.status_code}): belum anggota proyek home instansi atau role tidak mengizinkan — minta admin proyek menambahkan", r.text[:300])
         if r.status_code not in ok:
             try:
                 body = r.json()
@@ -168,15 +195,6 @@ class Lebah:
         for t in (out or {}).get("trackers", []) if isinstance(out, dict) else []:
             if str(t.get("name", "")).lower() == nama.lower():
                 return int(t["id"])
-        return None
-
-    async def login_dari_email(self, email: str) -> str | None:
-        if not email:
-            return None
-        out = await self._req("GET", "/users.json", params={"name": email, "limit": 5})
-        for u in (out or {}).get("users", []) if isinstance(out, dict) else []:
-            if str(u.get("mail", "")).lower() == email.lower():
-                return str(u.get("login"))
         return None
 
     async def unggah(self, filename: str, content: bytes) -> dict:

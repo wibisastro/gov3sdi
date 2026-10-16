@@ -62,8 +62,9 @@ Katalog dibangun otomatis dari controller: `python3 tools/gen_catalog.py <path s
 lalu dianotasi di `gov3sdi/curated.py` (deskripsi, variabel wajib, matriks role). Regenerasi tiap kali controller berubah.
 
 Tujuan kirim hasil kueri (env, lihat `berkas contoh env (tidak disertakan)`): `GOV3SDI_KAMBING_URL/USER/PASS` (akun kabupaten `instansi-contoh`; satu akun per
-instansi bernama slug-nya, OPD lewat `GOV3SDI_KAMBING_AKUN` JSON; `GOV3SDI_KAMBING_PENGGUNA` email→login), `GOV3SDI_LEBAH_URL/API_KEY`, `GOV3SDI_LEBAH_PROYEK` (default `sdi-instansi-contoh`),
-`GOV3SDI_LEBAH_PROYEK_POLA` (`sdi-instansi-contoh-{portal}`), `GOV3SDI_LEBAH_SWITCH_USER`. Kosong = tujuan itu dimatikan (tool membalas
+instansi bernama slug-nya, OPD lewat `GOV3SDI_KAMBING_AKUN` JSON; `GOV3SDI_KAMBING_PENGGUNA` email→login), `GOV3SDI_LEBAH_URL/ADMIN_KEY` (key admin: setiap tulisan ke lebah **selalu atas nama pengguna kancil** lewat
+`X-Redmine-Switch-User`, tanpa akun layanan; pengguna harus anggota proyek home instansinya), `GOV3SDI_LEBAH_PROYEK`
+(default `sdi-instansi-contoh`), `GOV3SDI_LEBAH_PROYEK_POLA` (`sdi-instansi-contoh-{portal}`). Kosong = tujuan itu dimatikan (tool membalas
 `*_TIDAK_DIKONFIGURASI` dan menawarkan jalur lain).
 
 ## gov3sdi-help — basis pengetahuan proses bisnis (skill `sdi_help`)
