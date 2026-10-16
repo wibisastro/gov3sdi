@@ -78,7 +78,7 @@ class Settings:
     lebah_proyek_pola: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_POLA", "sdi-instansi-contoh-{portal}"))
     # Proyek tiket development (tujuan=mvc); kosong = proyek instansi/default
     lebah_proyek_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_DEV"))
-    lebah_tracker_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_TRACKER_DEV", "Feature"))
+    lebah_tracker_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_TRACKER_DEV", "Task"))  # proyek sdi/sdi-instansi-contoh hanya punya Task & Support (#11017)
 
     @property
     def app_base(self) -> str:
