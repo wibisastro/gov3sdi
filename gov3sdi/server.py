@@ -150,7 +150,11 @@ def _make_mvc_tool(mvc: str):
     return tool
 
 
+# MVC yang tidak dibuatkan tool generik (dilayani tool komposit; komponen kueri tidak disertakan dalam rilis publik)
+MVC_TANPA_TOOL_GENERIK = {"kueri"}
 for _mvc in catalog.mvcs():
+    if _mvc in MVC_TANPA_TOOL_GENERIK:
+        continue
     mcp.tool(name=f"sdi_{_mvc}", description=catalog.tool_description(_mvc))(_make_mvc_tool(_mvc))
 
 from . import tools_meta  # noqa: E402,F401  — mendaftarkan tool komposit ke `mcp`
@@ -178,7 +182,7 @@ async def health(request: Request) -> JSONResponse:
     return JSONResponse({
         "status": "ok", "service": "gov3sdi", "version": __version__,
         "becik": SETTINGS.becik_url, "app": SETTINGS.app,
-        "tools": len(catalog.mvcs()) + len(tools_meta.META_TOOLS),
+        "tools": len(catalog.mvcs()) - len(MVC_TANPA_TOOL_GENERIK) + len(tools_meta.META_TOOLS),
         "identity": "X-Gov3-Session + X-Gov3-User (venue) | X-Gov2-Session (personal)" + (" | dev_user" if SETTINGS.dev_user else ""),
         "venue_secret": bool(SETTINGS.venue_secret), "agen_secret": bool(SETTINGS.agen_secret),
         "bearer_tokens": len(SETTINGS.bearer_tokens), **STORE.stats(),

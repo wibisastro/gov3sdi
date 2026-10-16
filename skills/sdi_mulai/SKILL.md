@@ -41,9 +41,12 @@ Isi dialog diambil dari balasan gov3sdi: `cek_saja=true`, `detail`/`edit`, `kand
   Maks 4 pertanyaan per panggilan (= 4 tab di kancil); field opsional ditawarkan sesudahnya; tutup dengan Pola A sebelum `add`/`update`.
 - **Pola D — enum parameter tool komposit.** `review`/`tipe` approved|rejected, `jenis` sektoral|spasial, `level` kabupaten|kecamatan|kelurahan,
   `sifat` terbuka|terbatas|tertutup, `role_baru` (opsi dari matriks/`boleh`), `hanya_rekap` ("Rekap & snapshot" / "Rekap saja"). Opsi tetap, description singkat per opsi.
+- **Pola E — hasil besar (kueri kustom).** Balasan `sdi_kueri` berbentuk `pratinjau` (> 50 baris / > 12 kolom): tampilkan jumlah + ringkasan + ≤ 10 baris, lalu satu pertanyaan
+  `header="Hasil besar (<n> baris)"` dengan opsi `Kirim ke kambing (Excel)` / `Kirim ke kambing (CSV)` / `Posting ke tiket lebah` / `Jadikan MVC portal` / `Tampilkan 50 baris pertama` / `Batal`
+  → `sdi_kueri_kirim`. Tiket baru dan tiket spek MVC tetap lewat Pola A (`konfirmasi=true` hanya setelah jawaban persis). Rincian di `sdi_kueri_kustom`.
 - **Tanpa dialog:** perintah yang sudah eksplisit ("langsung hapus id 5"), daftar panjang (cari dulu), entri banyak nilai (jalur Excel → `cek_saja` → Pola A sekali).
 - **Fallback:** bila tool `question` tidak ada di sesi, lakukan hal yang sama lewat teks — tampilkan opsi bernomor dan tunggu jawaban; aturan "lanjut hanya bila jawaban tegas" tetap berlaku.
 
 Peta narasi → skill: PENGUBAHAN ROLE *, PENUGASAN OPD/WILAYAH/DATA, SEKRETARIAT - MONITORING → `sdi_webmaster_role`;
 INPUT DATA *, HITUNG REKAP - SNAPSHOT → `sdi_produsen_entri`; PENELAAHAN WALIDATA PENDUKUNG/DAERAH → `sdi_walidata_pemeriksaan`;
-PENELAHAAN SPASIAL *, UPLOAD KML, SPASIAL CIRCLE → `sdi_spasial_kml`; telaah metadata Pembina Data → `sdi_pembina_telaah`; kueri → `sdi_kueri_data`.
+PENELAHAAN SPASIAL *, UPLOAD KML, SPASIAL CIRCLE → `sdi_spasial_kml`; telaah metadata Pembina Data → `sdi_pembina_telaah`; kueri satu dataset → `sdi_kueri_data`; tabel kustom/agregat lintas data & hasil besar → `sdi_kueri_kustom`; gambaran umum pimpinan → `sdi_pimpinan`.

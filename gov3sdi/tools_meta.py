@@ -484,13 +484,14 @@ async def sdi_cari_data(ctx: Context, kata_kunci: str, sifat: str = "terbuka", b
         mvc = {"terbatas": "terbatas", "tertutup": "tertutup", "daftar": "daftardata"}.get(sifat)
         if not mvc:
             return {"ok": False, "error": "SIFAT_UNKNOWN", "sifat_tersedia": ["terbuka", "terbatas", "tertutup", "daftar"]}
-        await CLIENT.call(s, "POST", f"{APP}/{mvc}", json_body={"cmd": "search", "data": {"keyword": kata_kunci, "search_referensi": [], "search_type": [], "search_jenis": ""}})
+        # panel filter M9 (#10870): filterApply menggantikan search; nilai filter hidup di sesi PHP sampai filterReset
+        await CLIENT.call(s, "POST", f"{APP}/{mvc}", json_body={"cmd": "filterApply", "data": {"nilai": {"keyword": kata_kunci}}})
         hits: list[dict] = []
         wid = wilayah_id if wilayah_id is not None else 0
         for page in range(1, 11):
             out = await CLIENT.call(s, "GET", f"{APP}/{mvc}/table/{page}/{wid}")
             if not out["ok"]:
-                await CLIENT.call(s, "GET", f"{APP}/{mvc}/resetSearch")
+                await CLIENT.call(s, "POST", f"{APP}/{mvc}", json_body={"cmd": "filterReset"})
                 return {"ok": False, "error": "TABLE_FAILED", "http_status": out["http_status"], "balasan": out.get("result")}
             rows = _rows(out.get("result"))
             for r in rows:
@@ -498,8 +499,8 @@ async def sdi_cari_data(ctx: Context, kata_kunci: str, sifat: str = "terbuka", b
                     hits.append(r)
             if len(rows) < 300 or len(hits) >= batas:
                 break
-        await CLIENT.call(s, "GET", f"{APP}/{mvc}/resetSearch")
-        return {"ok": True, "sifat": sifat, "sumber": f"{mvc}/search+table", "jumlah": len(hits), "dataset": hits[:batas]}
+        await CLIENT.call(s, "POST", f"{APP}/{mvc}", json_body={"cmd": "filterReset"})
+        return {"ok": True, "sifat": sifat, "sumber": f"{mvc}/filterApply+table", "jumlah": len(hits), "dataset": hits[:batas]}
     except Exception as e:  # noqa: BLE001
         return err(e)
 
@@ -812,3 +813,5 @@ async def sdi_excel_baca(ctx: Context, file: dict[str, Any], sheet: str | int | 
         return {"ok": True, "berkas": name, "sheet": ws.title, "sheets": wb.sheetnames, "kolom": kolom, "jumlah": len(rows), "baris": rows}
     except Exception as e:  # noqa: BLE001
         return err(e)
+
+

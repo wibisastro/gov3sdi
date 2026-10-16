@@ -61,6 +61,11 @@ Audit satu baris JSON per pertukaran/panggilan di logger `gov3sdi.audit` (email,
 Katalog dibangun otomatis dari controller: `python3 tools/gen_catalog.py <path sdi-staging> > gov3sdi/catalog.json`,
 lalu dianotasi di `gov3sdi/curated.py` (deskripsi, variabel wajib, matriks role). Regenerasi tiap kali controller berubah.
 
+Tujuan kirim hasil kueri (env, lihat `berkas contoh env (tidak disertakan)`): `GOV3SDI_KAMBING_URL/USER/PASS` (+ `GOV3SDI_KAMBING_AKUN` JSON per
+instansi, `GOV3SDI_KAMBING_PENGGUNA` email→login), `GOV3SDI_LEBAH_URL/API_KEY`, `GOV3SDI_LEBAH_PROYEK` (default `sdi-instansi-contoh`),
+`GOV3SDI_LEBAH_PROYEK_POLA` (`sdi-instansi-contoh-{portal}`), `GOV3SDI_LEBAH_SWITCH_USER`. Kosong = tujuan itu dimatikan (tool membalas
+`*_TIDAK_DIKONFIGURASI` dan menawarkan jalur lain).
+
 ## gov3sdi-help — basis pengetahuan proses bisnis (skill `sdi_help`)
 
 Server MCP kedua di repo yang sama (`python -m gov3sdi.help`, port 8231, `/mcp`, `/health`) yang **hanya membaca** folder
@@ -86,7 +91,7 @@ cp berkas contoh env (tidak disertakan) /etc/gov3sdi/gov3sdi.env   # isi rahasia
 set -a; . /etc/gov3sdi/gov3sdi.env; set +a
 .venv/bin/python -m gov3sdi            # http://127.0.0.1:8230/mcp  (GET /health tanpa bearer)
 .venv/bin/python -m gov3sdi.help       # http://127.0.0.1:8231/mcp  basis pengetahuan sdi_help (knowledge/)
-.venv/bin/python -m pytest tests -q    # 50 uji: 29 ujung-ke-ujung klien MCP → gov3sdi → becik tiruan (tests/fake_becik.py) + 21 basis pengetahuan/help
+.venv/bin/python -m pytest tests -q    # 60 uji: 29 ujung-ke-ujung klien MCP → gov3sdi → becik tiruan (tests/fake_becik.py) + 21 basis pengetahuan/help
 ```
 
 Uji cepat dari laptop dengan cookie sendiri (mode personal):

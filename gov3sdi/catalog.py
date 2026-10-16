@@ -29,6 +29,8 @@ def mvcs() -> dict[str, dict]:
             ann = dict(curated.CMD_UMUM.get(name, {}))
             ann.update(cur.get("cmd", {}).get(name, {}))
             d["ringkas"] = ann.get("ringkas", "")
+            if ann.get("method"):  # kurasi boleh menimpa tebakan generator (mis. kueri.jalankan: POST body tingkat atas)
+                d["method"] = ann["method"]
             wajib = list(ann.get("wajib", []))
             opsional = list(ann.get("opsional", []))
             # turunan otomatis dari kode PHP

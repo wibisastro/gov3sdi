@@ -13,6 +13,18 @@ def _list(name: str) -> list[str]:
     return [x.strip() for x in _env(name).split(",") if x.strip()]
 
 
+def _json(name: str) -> dict:
+    raw = _env(name)
+    if not raw:
+        return {}
+    try:
+        import json
+        v = json.loads(raw)
+        return v if isinstance(v, dict) else {}
+    except ValueError:
+        return {}
+
+
 @dataclass
 class Settings:
     # Portal target (phpVB). Tanpa trailing slash.
@@ -35,6 +47,37 @@ class Settings:
     dev_user: str = field(default_factory=lambda: _env("GOV3SDI_DEV_USER"))
     user_agent: str = field(default_factory=lambda: _env("GOV3SDI_USER_AGENT", "gov3sdi/0.1 (+mcp; kancil)"))
     verify_tls: bool = field(default_factory=lambda: _env("GOV3SDI_VERIFY_TLS", "1") not in ("0", "false", "no"))
+    # Slug kabupaten (nama folder kambing / pola proyek lebah)
+    kabupaten: str = field(default_factory=lambda: _env("GOV3SDI_KABUPATEN", "kukar"))
+
+    # --- kueri kustom (tool sdi_kueri; komponen kueri (tidak disertakan dalam rilis publik), uji #11008 E)
+    # Ambang "hasil besar": lebih dari N baris ATAU lebih dari M kolom → pratinjau + hasil_id (bukan tabel penuh di percakapan)
+    kueri_ambang_baris: int = field(default_factory=lambda: int(_env("GOV3SDI_KUERI_AMBANG_BARIS", "50")))
+    kueri_ambang_kolom: int = field(default_factory=lambda: int(_env("GOV3SDI_KUERI_AMBANG_KOLOM", "12")))
+    kueri_pratinjau: int = field(default_factory=lambda: int(_env("GOV3SDI_KUERI_PRATINJAU", "10")))
+    # Umur hasil kueri di memori (detik) untuk sdi_kueri_kirim
+    kueri_simpan_detik: int = field(default_factory=lambda: int(_env("GOV3SDI_KUERI_SIMPAN_DETIK", "1800")))
+
+    # --- kambing (Nextcloud): tujuan berkas hasil besar. Akun per instansi: JSON {"<portal_opd>": {"user": "...", "pass": "..."}}; fallback akun default.
+    kambing_url: str = field(default_factory=lambda: _env("GOV3SDI_KAMBING_URL").rstrip("/"))
+    kambing_user: str = field(default_factory=lambda: _env("GOV3SDI_KAMBING_USER"))
+    kambing_pass: str = field(default_factory=lambda: _env("GOV3SDI_KAMBING_PASS"))
+    kambing_akun: dict = field(default_factory=lambda: _json("GOV3SDI_KAMBING_AKUN"))
+    # Peta email pengguna kancil → login Nextcloud (share berkas non-Terbuka ke penanya). JSON {"email": "login"}.
+    kambing_pengguna: dict = field(default_factory=lambda: _json("GOV3SDI_KAMBING_PENGGUNA"))
+    kambing_folder: str = field(default_factory=lambda: _env("GOV3SDI_KAMBING_FOLDER", "SDI").strip("/"))
+
+    # --- lebah (Redmine): komentar tiket / berkas proyek / tiket baru / tiket spek MVC
+    lebah_url: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_URL").rstrip("/"))
+    lebah_api_key: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_API_KEY"))
+    lebah_proyek: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK", "sdi-instansi-contoh"))
+    # Pola identifier proyek per instansi; {portal} = slug OPD (kementerian.portal). Proyek tak ada → lebah_proyek.
+    lebah_proyek_pola: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_POLA", "sdi-instansi-contoh-{portal}"))
+    # Proyek tiket development (tujuan=mvc); kosong = proyek instansi/default
+    lebah_proyek_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_PROYEK_DEV"))
+    lebah_tracker_dev: str = field(default_factory=lambda: _env("GOV3SDI_LEBAH_TRACKER_DEV", "Feature"))
+    # Posting atas nama penanya (X-Redmine-Switch-User; butuh API key admin). Login dicari dari email.
+    lebah_switch_user: bool = field(default_factory=lambda: _env("GOV3SDI_LEBAH_SWITCH_USER", "0") in ("1", "true", "yes"))
 
     @property
     def app_base(self) -> str:

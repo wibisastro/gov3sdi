@@ -15,3 +15,6 @@ description: Menjawab permintaan data dari prompt ("tampilkan data stunting 3 ta
 4. Sajikan: tabel wilayah × tahun (pivot), sebut satuan & OPD publisher, tren singkat (naik/turun, selisih). Jangan mengarang nilai; sel kosong = "tidak ada data".
 5. Ekspor bila diminta: `sdi_dcat cmd=csv id=<id>` / `cmd=xlsx` (balasan base64 → simpan ke berkas), atau `sdi_terbuka cmd=xlsAll`.
 6. Analisis lanjutan (IKU, IPM, PDRB): daftar data bertema itu ada di katalog dengan keyword/tema — pakai `sdi_cari_data` dengan kata kunci tema.
+7. Di luar jangkauan skill ini (gabungan beberapa daftar data, rata-rata/peringkat/rasio per wilayah, per kelurahan banyak tahun, "mana yang belum diisi", jumlah per urusan/sifat,
+   hasil ratusan baris) → skill `sdi_kueri_kustom` (`sdi_kueri*` → `sdi_kueri` → `sdi_kueri_kirim`). Gambaran umum untuk pimpinan → `sdi_pimpinan`.
+   Catatan: `sdi_cari_data sifat=terbatas|tertutup` memakai panel filter M9 (`filterApply`/`filterReset`), bukan `search` lama.

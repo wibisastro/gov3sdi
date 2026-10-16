@@ -1,5 +1,5 @@
 {
- "_generated_from": "/home/wibisono/Documents/projects/sdi/aplikasi/sdi-staging",
+ "_generated_from": "/home/developer/sdi/aplikasi/sdi-staging",
  "app": "sdi",
  "mvc": {
   "analisis": {
@@ -100,37 +100,6 @@
      "post_data": [],
      "get": [],
      "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "resetSearch": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "search": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "keyword",
-      "search_jenis",
-      "search_referensi",
-      "search_type"
-     ],
      "item": [],
      "upload": false,
      "download": false,
@@ -295,6 +264,74 @@
      "item": [],
      "upload": false,
      "download": true,
+     "redirect": false
+    },
+    "filterFields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "instance"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterApply": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "nilai",
+      "teks",
+      "instance"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterReset": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterResetAll": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterPanelChips": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
      "redirect": false
     }
    },
@@ -715,37 +752,6 @@
    "auth": "webmaster",
    "auth_scope": "ctor",
    "cmds": {
-    "resetSearch": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "search": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "keyword",
-      "search_jenis",
-      "search_referensi",
-      "search_type"
-     ],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
     "count": {
      "method": "GET",
      "vars": [
@@ -851,6 +857,74 @@
      "upload": false,
      "download": true,
      "redirect": false
+    },
+    "filterFields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "instance"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterApply": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "nilai",
+      "teks",
+      "instance"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterReset": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterResetAll": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterPanelChips": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
     }
    }
   },
@@ -945,36 +1019,6 @@
    "auth": "member",
    "auth_scope": "ctor",
    "cmds": {
-    "resetSearch": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "search": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "keyword",
-      "search_referensi",
-      "search_type"
-     ],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
     "count": {
      "method": "GET",
      "vars": [],
@@ -1073,6 +1117,74 @@
      "upload": false,
      "download": true,
      "redirect": false
+    },
+    "filterFields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "instance"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterApply": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "nilai",
+      "teks",
+      "instance"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterReset": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterResetAll": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterPanelChips": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
     }
    },
    "fields": [
@@ -1133,32 +1245,6 @@
    "auth": "public",
    "auth_scope": "ctor",
    "cmds": {
-    "resetSearch": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "search": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
     "count": {
      "method": "GET",
      "vars": [],
@@ -1190,18 +1276,6 @@
      "vars": [
       "id"
      ],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "filterOptions": {
-     "method": "GET",
-     "vars": [],
      "post": [],
      "post_data": [],
      "get": [],
@@ -1289,6 +1363,74 @@
      "item": [],
      "upload": false,
      "download": true,
+     "redirect": false
+    },
+    "filterFields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "instance"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterApply": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "nilai",
+      "teks",
+      "instance"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterReset": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterResetAll": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterPanelChips": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
      "redirect": false
     }
    }
@@ -2178,38 +2320,6 @@
      "post_data": [],
      "get": [],
      "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "resetSearch": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "search": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "keyword",
-      "search_jenis",
-      "search_referensi",
-      "search_type",
-      "search_urusan"
-     ],
      "item": [],
      "upload": false,
      "download": false,
@@ -3859,6 +3969,134 @@
     }
    ]
   },
+  "pelatihan": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "fields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "count": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "table": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "add": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "id"
+     ],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "edit": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "update": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "del": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   },
+   "fields": [
+    {
+     "name": "id",
+     "label": "ID",
+     "placeholder": "Nomor ID"
+    },
+    {
+     "name": "nama_peserta",
+     "label": "Nama Peserta",
+     "required": "true",
+     "placeholder": "Masukan nama peserta"
+    },
+    {
+     "name": "jabatan",
+     "label": "Jabatan",
+     "required": "true",
+     "placeholder": "Masukan jabatan"
+    },
+    {
+     "name": "unit_kerja",
+     "label": "Unit Kerja",
+     "required": "true",
+     "placeholder": "Masukan unit kerja"
+    },
+    {
+     "name": "tanggal",
+     "label": "Tanggal Pelatihan",
+     "type": "date",
+     "required": "true",
+     "placeholder": "Pilih tanggal pelatihan"
+    }
+   ]
+  },
   "pembinadata": {
    "auth": "admin",
    "auth_scope": "ctor",
@@ -4117,36 +4355,6 @@
    "auth": "member",
    "auth_scope": "ctor",
    "cmds": {
-    "resetSearch": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "search": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "keyword",
-      "search_referensi",
-      "search_type"
-     ],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
     "count": {
      "method": "GET",
      "vars": [],
@@ -4304,6 +4512,74 @@
      "item": [],
      "upload": false,
      "download": true,
+     "redirect": false
+    },
+    "filterFields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "instance"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterApply": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "nilai",
+      "teks",
+      "instance"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterReset": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterResetAll": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterPanelChips": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
      "redirect": false
     }
    }
@@ -6249,37 +6525,6 @@
    "auth": "member",
    "auth_scope": "ctor",
    "cmds": {
-    "resetSearch": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "search": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "keyword",
-      "search_jenis",
-      "search_referensi",
-      "search_type"
-     ],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
     "count": {
      "method": "GET",
      "vars": [],
@@ -6405,15 +6650,41 @@
      "upload": false,
      "download": false,
      "redirect": false
-    }
-   }
-  },
-  "terbuka": {
-   "auth": "public",
-   "auth_scope": "ctor",
-   "cmds": {
-    "resetSearch": {
+    },
+    "filterFields": {
      "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "instance"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterApply": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "nilai",
+      "teks",
+      "instance"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterReset": {
+     "method": "POST",
      "vars": [],
      "post": [],
      "post_data": [],
@@ -6424,25 +6695,36 @@
      "download": false,
      "redirect": false
     },
-    "search": {
+    "filterResetAll": {
      "method": "POST",
      "vars": [],
-     "post": [
-      "data"
-     ],
+     "post": [],
      "post_data": [],
      "get": [],
-     "data": [
-      "keyword",
-      "search_jenis",
-      "search_referensi",
-      "search_type"
-     ],
+     "data": [],
      "item": [],
      "upload": false,
      "download": false,
      "redirect": false
     },
+    "filterPanelChips": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "terbuka": {
+   "auth": "public",
+   "auth_scope": "ctor",
+   "cmds": {
     "count": {
      "method": "GET",
      "vars": [],
@@ -6560,15 +6842,41 @@
      "upload": false,
      "download": false,
      "redirect": false
-    }
-   }
-  },
-  "tertutup": {
-   "auth": "member",
-   "auth_scope": "ctor",
-   "cmds": {
-    "resetSearch": {
+    },
+    "filterFields": {
      "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "instance"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterApply": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "nilai",
+      "teks",
+      "instance"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterReset": {
+     "method": "POST",
      "vars": [],
      "post": [],
      "post_data": [],
@@ -6579,25 +6887,36 @@
      "download": false,
      "redirect": false
     },
-    "search": {
+    "filterResetAll": {
      "method": "POST",
      "vars": [],
-     "post": [
-      "data"
-     ],
+     "post": [],
      "post_data": [],
      "get": [],
-     "data": [
-      "keyword",
-      "search_jenis",
-      "search_referensi",
-      "search_type"
-     ],
+     "data": [],
      "item": [],
      "upload": false,
      "download": false,
      "redirect": false
     },
+    "filterPanelChips": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
+  },
+  "tertutup": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
     "count": {
      "method": "GET",
      "vars": [],
@@ -6713,6 +7032,74 @@
      "redirect": false
     },
     "snapshotKabupaten": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterFields": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "instance"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterApply": {
+     "method": "POST",
+     "vars": [],
+     "post": [
+      "data"
+     ],
+     "post_data": [
+      "nilai",
+      "teks",
+      "instance"
+     ],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterReset": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterResetAll": {
+     "method": "POST",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "filterPanelChips": {
      "method": "GET",
      "vars": [],
      "post": [],

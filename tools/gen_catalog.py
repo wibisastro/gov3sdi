@@ -29,7 +29,7 @@ SKIP_NAMES = {
     "qrCode", "accessPage", "phpinfo", "version", "getHeaders", "getPageroles",
     "changePortal", "option_reset",  # legacy: header Location + exit, tak dipakai UI
 }
-SKIP_MVC = {"payment", "chatgpt", "copy", "fix_db_data"}  # tak relevan / berbahaya utk agen
+SKIP_MVC = {"payment", "chatgpt", "copy", "fix_db_data", "agen"}  # tak relevan / berbahaya utk agen (agen = pertukaran sesi, butuh rahasia)
 
 RE_FUNC = re.compile(r"\n\s*(?:(public|private|protected|static)\s+)*function\s+([A-Za-z_0-9]+)\s*\(([^)]*)\)")
 
@@ -76,6 +76,14 @@ def parse_controller(path: str) -> dict:
             "download": download,
             "redirect": redirect,
         }
+    # Trait framework Gov2lib\Traits\FilterPanel (panel filter M9, #10870): cmd-nya tidak ada di controller.
+    if re.search(r"use\s+\\Gov2lib\\Traits\\FilterPanel", src):
+        kosong = {"vars": [], "post": [], "post_data": [], "get": [], "data": [], "item": [], "upload": False, "download": False, "redirect": False}
+        cmds.setdefault("filterFields", {"method": "GET", **kosong, "get": ["instance"]})
+        cmds.setdefault("filterApply", {"method": "POST", **kosong, "post": ["data"], "post_data": ["nilai", "teks", "instance"]})
+        cmds.setdefault("filterReset", {"method": "POST", **kosong})
+        cmds.setdefault("filterResetAll", {"method": "POST", **kosong})
+        cmds.setdefault("filterPanelChips", {"method": "GET", **kosong})
     return {"ctor_auth": ctor_auth, "index_auth": index_auth, "cmds": cmds}
 
 
