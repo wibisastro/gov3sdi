@@ -52,6 +52,10 @@ Audit satu baris JSON per pertukaran/panggilan di logger `gov3sdi.audit` (email,
 * `sdi_produsen_entri` — entri nilai per desa/kelurahan (webgridData → save), cocokkan id/nama, `cek_saja`.
 * `sdi_cari_data` / `sdi_data_nilai` — kueri dataset (DCAT publik untuk terbuka; search+table untuk terbatas/tertutup;
   deret nilai per wilayah/tahun dengan filter tahun/level/wilayah).
+* `sdi_manifes` — kontrak API satu MVC dari artefak portal (`GET /sdi/{mvc}/artefak/manifes`, phpVB ≥ 5.1.9): per cmd method/uri/wajib/body/balasan + `baris`
+  {kolom, wajib, tahun|sumber} untuk cmd tulis massal. Dipakai pengemas **sdi_bulk** (repo terpisah, MCP stdio di kontainer kancil) pada alur entri massal dari berkas
+  di kambing: skill `sdi_impor_unduh` → `sdi_impor_baca` → `sdi_impor_petakan` → `sdi_impor_tulis` (tulis tetap lewat `sdi_produsendata`/`sdi_perdataset`);
+  konversi format berbayar = MCP terpisah (`sdi_konversi`). Rencana: `rencana/sdi-impor-opendata.md`; uji #11022; deploy #11021; pengembangan #11020.
 * `sdi_walidata_telaah` (`jenis=sektoral|spasial`) / `sdi_pembina_telaah` — pemeriksaan sektoral/spasial (approval per level wilayah) & telaah metadata.
 * `sdi_unggah_berkas` — unggah KML/PDF/XLSX ke daftar data + wilayah (`produsendata/uploadHandler`).
 * `sdi_excel_baca` — xlsx → baris JSON (untuk "kasih file excel → entri").

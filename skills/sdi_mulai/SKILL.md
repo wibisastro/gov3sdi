@@ -48,5 +48,5 @@ Isi dialog diambil dari balasan gov3sdi: `cek_saja=true`, `detail`/`edit`, `kand
 - **Fallback:** bila tool `question` tidak ada di sesi, lakukan hal yang sama lewat teks — tampilkan opsi bernomor dan tunggu jawaban; aturan "lanjut hanya bila jawaban tegas" tetap berlaku.
 
 Peta narasi → skill: PENGUBAHAN ROLE *, PENUGASAN OPD/WILAYAH/DATA, SEKRETARIAT - MONITORING → `sdi_webmaster_role`;
-INPUT DATA *, HITUNG REKAP - SNAPSHOT → `sdi_produsen_entri`; PENELAAHAN WALIDATA PENDUKUNG/DAERAH → `sdi_walidata_pemeriksaan`;
+INPUT DATA *, HITUNG REKAP - SNAPSHOT → `sdi_produsen_entri`; entri massal dari berkas di kambing (xlsx/csv/json/xml) → `sdi_impor_unduh` → `sdi_impor_baca` → `sdi_impor_petakan` → `sdi_impor_tulis` (MCP kambing + sdi_bulk; kontrak endpoint lewat `sdi_manifes`); konversi format/shp berbayar → `sdi_konversi`; PENELAAHAN WALIDATA PENDUKUNG/DAERAH → `sdi_walidata_pemeriksaan`;
 PENELAHAAN SPASIAL *, UPLOAD KML, SPASIAL CIRCLE → `sdi_spasial_kml`; telaah metadata Pembina Data → `sdi_pembina_telaah`; kueri satu dataset → `sdi_kueri_data`; tabel kustom/agregat lintas data & hasil besar → `sdi_kueri_kustom`; gambaran umum pimpinan → `sdi_pimpinan`.

@@ -170,7 +170,7 @@ MVC = {
         "cmd": {
             "table": {"ringkas": "Daftar data untuk wilayah id (dengan nilai & status). GET /produsendata/table/{scroll}/{wilayah_id}.", "opsional": ["scroll", "id"]},
             "webgridData": {"ringkas": "Baris webgrid entri untuk wilayah id: [[id, nama, nilai, formula, type, cara_hitung]].", "wajib": ["id"]},
-            "save": {"ringkas": "Simpan entri webgrid: data = {id: wilayah_id (kelurahan), data: [[id, nama, nilai, formula, type, cara_hitung], ...]}.", "wajib": ["data.id", "data.data"]},
+            "save": {"ringkas": "Simpan entri webgrid satu kelurahan pada TAHUN AKTIF (sdi_konteks set_tahun): data = {id: wilayah_id (kelurahan), data: [[daftar_data_id, nama, nilai, formula, type, cara_hitung], ...]} — baris persis webgridData/{wilayah_id}, hanya `nilai` baris type=angka yang diubah (numerik), formula/pertumbuhan dihitung server, approved dilewati diam-diam. Jalur entri massal berkas satu tahun (skill sdi_impor_*).", "wajib": ["data.id", "data.data"]},
             "uploadHandler": {"ringkas": "Unggah berkas (KML/PDF/XLSX) untuk daftar data: fields = {id: daftar_data_id, wilayah_id}, file = {name, base64|url}. Nama berkas diprefiks {kec}_{kel}_.", "wajib": ["fields.id", "fields.wilayah_id", "file"]},
             "getFiles": {"ringkas": "Daftar berkas terunggah: data = {id: daftar_data_id, wilayah_id}.", "wajib": ["data.id", "data.wilayah_id"]},
             "downloadFile": {"ringkas": "Unduh berkas: data = {id, filename}.", "wajib": ["data.id", "data.filename"]},
@@ -185,8 +185,14 @@ MVC = {
         },
     },
     "perdataset": {
-        "ringkas": "Pengumpulan per dataset (satu daftar data untuk semua wilayah): table/{scroll}/0, detail/{id} (nilai per kecamatan/tahun), getDetailKelurahan data={id, wilayah_id}, getDataWebgrid, saveWebgrid data=[[...]], saveWebgridKabupaten data=[[...]].",
-        "cmd": {"saveWebgrid": {"wajib": ["data"]}, "saveWebgridKabupaten": {"wajib": ["data"]}, "getDetailKelurahan": {"wajib": ["data.id", "data.wilayah_id"]}},
+        "ringkas": "Pengumpulan per dataset (satu daftar data untuk banyak wilayah × SEMUA tahun sekaligus): table/{scroll}/0, detail/{id} (nilai per kecamatan/tahun + bentuk webgrid), getDetailKelurahan data={id, wilayah_id}, getDataWebgrid (kabupaten), saveWebgrid / saveWebgridKabupaten (tulis). Daftar tahun = kolom balasan detail/{id} (`column`) atau getDataWebgrid (`column[2:]`) — tidak ada cmd getOptionsTahun. Entri massal dari berkas: skill sdi_impor_* + sdi_manifes mvc=perdataset cmd=saveWebgrid.",
+        "cmd": {
+            "detail": {"ringkas": "Matriks nilai kecamatan × tahun satu daftar data: {id, data:[[kecamatan, nilai…]], column:[tahun…], list_kecamatan, column_webgrid:['id','kecamatan', tahun…], data_webgrid:[[kec_id, nama, nilai…]]} — acuan daftar tahun & baris wilayah untuk saveWebgrid.", "wajib": ["id"]},
+            "getDetailKelurahan": {"ringkas": "Matriks nilai desa/kelurahan × tahun dalam satu kecamatan: {list, list_webgrid:[[kel_id, nama, nilai…]], column_webgrid:['id','desa/kelurahan', tahun…]}.", "wajib": ["data.id", "data.wilayah_id"]},
+            "getDataWebgrid": {"ringkas": "Webgrid tingkat kabupaten untuk halaman table terakhir (scroll dari sesi; panggil table dulu): {list:[[daftar_data_id, nama, nilai per tahun…]], column:['id','nama', tahun…]} — acuan saveWebgridKabupaten."},
+            "saveWebgrid": {"ringkas": "TULIS satu daftar data untuk banyak wilayah × SEMUA tahun: data = {id: daftar_data_id, data: [[wilayah_id, nama, nilai_tahun1, nilai_tahun2, …]]}; urutan & jumlah kolom nilai = kolom tahun detail/{id}.column — kolom tahun yang tidak dikirim ditulis NULL (semua wajib), tahun approved dilewati diam-diam, teks non-angka jadi NULL. Kirim nilai sebagai string seperti balasan detail agar nilai sama tidak dicatat ulang ke history.", "wajib": ["data.id", "data.data"]},
+            "saveWebgridKabupaten": {"ringkas": "TULIS nilai kabupaten banyak daftar data × SEMUA tahun: data = {data: [[daftar_data_id, nama, nilai_tahun…]]}; kolom tahun = getDataWebgrid.column[2:] — semua wajib (yang tidak dikirim ditulis NULL); approved dilewati.", "wajib": ["data.data"]},
+        },
     },
     "walidata": {
         "ringkas": "Pemeriksaan sektoral oleh Walidata (admin). table/{scroll}/{wilayah_id} → baris berisi id, opd_id, nama, status, nilai, wilayah_id, wilayah_level, wilayah_parent_id, penelaah_id, penelaah, penelaah_nama, detail_telaah. Telaah: POST approvalKabupaten|approvalKecamatan|approvalKelurahan data={item: <baris table>, review: 'approved'|'rejected', notes}. history/{id} = riwayat telaah wilayah aktif; getApproval data={item:{id, wilayah_id, wilayah_level}}.",
