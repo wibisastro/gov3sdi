@@ -23,4 +23,6 @@ tool `question` tidak ada di sesi (lihat prasyarat runbook), skill jatuh ke teks
 | `sdi_pembina_telaah` | admin (Pembina Data bps/bappeda) | telaah metadata + saran |
 | `sdi_kueri_data` | semua | "tampilkan data X n tahun terakhir" (Penyebarluasan/Pemanfaatan) |
 | `sdi_spasial_kml` | member (unggah), admin putr/diskominfo (telaah) | SHP → KML → unggah; Spasial Circle (metadata jenis_spasial); telaah spasial dua tahap (`sdi_walidata_telaah jenis=spasial`) |
+| `sdi_pantau` | member ke atas (grup Sekretariat: admin/webmaster) | pantau proses berjalan lewat dashboard grup menu (`sdi_pantau`): antrian telaah, progres pengisian per OPD/wilayah, data Terbuka belum disetujui; filter Instansi AND Wilayah lewat `sdi_konteks` |
+| `sdi_pimpinan` | pimpinan (hak akses akun) | gambaran umum satu tahun dari kueri tetap `sdi_ringkasan_pimpinan` |
 | `sdi_help` | semua | panduan & diagnosa: "kenapa tidak bisa…", "bagaimana cara…", field/menu tidak ada — memakai MCP `gov3sdi-help` (`sdi_help_*`) + `sdi_whoami` |

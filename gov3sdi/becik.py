@@ -319,7 +319,11 @@ class BecikClient:
         app = app or SETTINGS.app
         p = f"{app}/{mvc}/{cmd}"
         if scroll is not None:
-            p += f"/{int(scroll)}/{id if id not in (None, '') else 0}"
+            # segmen {scroll} biasanya nomor halaman, tetapi beberapa MVC memakainya sebagai kunci (pantau: rinci/{grup}/{slug})
+            sc = str(scroll).strip()
+            if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", sc):
+                raise BecikError("SCROLL_INVALID", f"segmen scroll tidak valid: {sc[:40]!r} (angka halaman atau kunci [A-Za-z0-9_-])")
+            p += f"/{int(sc) if sc.isdigit() else sc}/{id if id not in (None, '') else 0}"
         elif id not in (None, ""):
             p += f"/{id}"
         return p

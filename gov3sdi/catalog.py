@@ -100,6 +100,8 @@ def tool_description(mvc: str) -> str:
 
 
 def _has(path: str, args: dict) -> bool:
+    # penanda kurasi boleh berketerangan: "id (grup: a|b)", "scroll (grup)", "query.kunci (…)" → yang dicek hanya "id"/"scroll"/"query.kunci"
+    path = path.strip().split(" ", 1)[0].split("(", 1)[0]
     head, _, rest = path.partition(".")
     v = args.get(head)
     if not rest:

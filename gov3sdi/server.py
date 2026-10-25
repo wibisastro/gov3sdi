@@ -131,7 +131,7 @@ def _make_mvc_tool(mvc: str):
         ctx: Context,
         cmd: str,
         id: int | str | None = None,
-        scroll: int | None = None,
+        scroll: int | str | None = None,
         data: Any = None,
         fields: dict[str, Any] | None = None,
         query: dict[str, Any] | None = None,

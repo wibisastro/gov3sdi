@@ -197,8 +197,8 @@ async def _cari_wilayah(s: UserSession, cari: str) -> dict:
 @_reg("sdi_konteks",
       "Konteks sesi portal (menggantikan topbar Wilayah & Instansi + tahun aktif). aksi: "
       "'lihat' | 'daftar_wilayah' (id = induk; default kabupaten portal → kecamatan; id kecamatan → desa/kelurahan) | "
-      "'cari_wilayah' (cari = nama) | 'pilih_wilayah' (id wilayah; model produsen/walidata memfilter wilayah ini) | 'reset_wilayah' | "
-      "'daftar_instansi' | 'pilih_instansi' (id OPD; mengunci opd_id sesi — member terkunci ke OPD penugasan) | 'reset_instansi' | "
+      "'cari_wilayah' (cari = nama) | 'pilih_wilayah' (id wilayah; model produsen/walidata dan dashboard sdi_pantau memfilter wilayah ini) | 'reset_wilayah' | "
+      "'daftar_instansi' | 'pilih_instansi' (id OPD; mengunci opd_id sesi — member terkunci ke OPD penugasan; juga filter Instansi sdi_pantau) | 'reset_instansi' | "
       "'set_tahun' (tahun = 2024 dst; tahun aktif entri/telaah).")
 async def sdi_konteks(ctx: Context, aksi: str = "lihat", id: int | None = None, cari: str | None = None, tahun: int | None = None) -> dict:
     try:
@@ -272,7 +272,7 @@ async def sdi_konteks(ctx: Context, aksi: str = "lihat", id: int | None = None, 
       "method GET/POST (default: dari katalog utk app sdi), id/scroll (segmen GET), body (kunci POST selain cmd), query, file {name, base64|url}. "
       "Tanpa validasi katalog — gunakan bila tool sdi_<mvc> tidak cukup.")
 async def sdi_call(ctx: Context, mvc: str, cmd: str, app: str = "sdi", method: str | None = None, id: int | str | None = None,
-                   scroll: int | None = None, body: dict[str, Any] | None = None, query: dict[str, Any] | None = None, file: dict[str, Any] | None = None) -> dict:
+                   scroll: int | str | None = None, body: dict[str, Any] | None = None, query: dict[str, Any] | None = None, file: dict[str, Any] | None = None) -> dict:
     try:
         s = await sess(ctx)
         data = (body or {}).get("data")
