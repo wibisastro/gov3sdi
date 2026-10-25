@@ -1,6 +1,6 @@
 [project]
 name = "gov3sdi"
-version = "0.5.0"
+version = "0.5.1"
 description = "MCP server gov3sdi — akses portal SDI (phpVB) portal-sdi-instansi-contoh.go.id per identitas pengguna kancil/gov3code"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -33,14 +33,16 @@ def mvcs() -> dict[str, dict]:
                 d["method"] = ann["method"]
             wajib = list(ann.get("wajib", []))
             opsional = list(ann.get("opsional", []))
+            # nama dasar penanda berketerangan ("id (slug tema: …)" → "id") supaya turunan otomatis tidak menggandakannya
+            dasar = {_nama(x) for x in wajib + opsional}
             # turunan otomatis dari kode PHP
             if d["method"] == "GET":
                 for v in d.get("vars", []):
-                    if v not in wajib and v not in opsional:
+                    if v not in dasar:
                         opsional.append(v)
                 for g in d.get("get", []):
                     k = f"query.{g}"
-                    if k not in wajib and k not in opsional:
+                    if k not in dasar:
                         opsional.append(k)
             else:
                 for pkey in d.get("post", []):
@@ -99,9 +101,13 @@ def tool_description(mvc: str) -> str:
     return "\n".join(lines)
 
 
+def _nama(path: str) -> str:
+    # penanda kurasi boleh berketerangan: "id (grup: a|b)", "scroll (grup)", "query.kunci (…)" → "id"/"scroll"/"query.kunci"
+    return path.strip().split(" ", 1)[0].split("(", 1)[0]
+
+
 def _has(path: str, args: dict) -> bool:
-    # penanda kurasi boleh berketerangan: "id (grup: a|b)", "scroll (grup)", "query.kunci (…)" → yang dicek hanya "id"/"scroll"/"query.kunci"
-    path = path.strip().split(" ", 1)[0].split("(", 1)[0]
+    path = _nama(path)
     head, _, rest = path.partition(".")
     v = args.get(head)
     if not rest:

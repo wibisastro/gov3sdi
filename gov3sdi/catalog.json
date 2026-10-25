@@ -3803,6 +3803,49 @@
      "download": false,
      "redirect": false
     },
+    "kecamatan": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "kecdaftar": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "tahun"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "kecnilai": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "kec",
+      "tahun"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
     "bangkitkan": {
      "method": "GET",
      "vars": [],
