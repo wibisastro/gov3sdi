@@ -1655,22 +1655,8 @@
   },
   "index": {
    "auth": "public",
-   "auth_scope": "none",
+   "auth_scope": "index",
    "cmds": {
-    "tema": {
-     "method": "GET",
-     "vars": [
-      "id"
-     ],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
     "breadcrumb": {
      "method": "GET",
      "vars": [],
@@ -4125,6 +4111,18 @@
      "redirect": false
     },
     "tema": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "bangkitkan": {
      "method": "GET",
      "vars": [],
      "post": [],
