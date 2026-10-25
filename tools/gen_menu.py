@@ -30,6 +30,7 @@ GATES = {
     "datadelete": {"izin_tulis": "webmaster: rollbackData/{id}"},
     "opd": {"izin_tulis": "webmaster"},
     "terbuka": {"izin_tulis": "snapshotData: admin"},
+    "pantau": {"gerbang": [{"kondisi": "grup sekretariat (peran admin) dibuka role selain admin/webmaster", "pesan": "AccessDenied: dashboard Sekretariat hanya untuk admin/webmaster"}], "aturan": "member ber-penugasan OPD terkunci ke OPD-nya (opd_terkunci); lainnya memilih ?opd= (0 = semua); dibaca live, tier B cache 60 dtk; tanpa isi nilai kecuali panel wilayah"},
     "index": {"catatan": "konteks, getMenus, loadConfig (profil persona + tahun aktif/tersedia), setYear/{tahun} (tahun aktif), unduh KML/XLS/CSV"},
 }
 # prasyarat terukur (format tasks.json) untuk sdi_help_halaman

@@ -22,7 +22,6 @@ LEVEL_KETERANGAN = {
 
 # Menu portal (xml/menu_all.xml) -> tahap SDI; dipakai deskripsi tool
 MENU = {
-    "dashboardsecre": ("Sekretariat", "Dashboard"),
     "sekretariat": ("Sekretariat", "Petugas"),
     "opdmember": ("Sekretariat", "Penugasan OPD"),
     "wilayahmember": ("Sekretariat", "Penugasan Wilayah"),
@@ -30,7 +29,6 @@ MENU = {
     "opd": ("Sekretariat", "OPD"),
     "forumdata": ("Sekretariat", "Forum"),
     "ref_wilayah": ("Sekretariat", "Wilayah"),
-    "dashboardplanning": ("Perencanaan", "Dashboard"),
     "daftardata": ("Perencanaan", "Daftar Data"),
     "klasifikasidata": ("Perencanaan", "Klasifikasi"),
     "standardata": ("Perencanaan", "Standar Data"),
@@ -41,14 +39,11 @@ MENU = {
     "ref_urusan": ("Perencanaan > Data Dasar", "Urusan"),
     "sifatdata": ("Perencanaan > Data Dasar", "Sifat Data"),
     "koderef": ("Perencanaan > Data Dasar", "Kode Referensi"),
-    "dashboardcollecting": ("Pengumpulan", "Dashboard"),
     "produsendata": ("Pengumpulan", "Per Wilayah (Produsen Data)"),
     "perdataset": ("Pengumpulan", "Per Dataset"),
-    "dashboardverval": ("Pemeriksaan", "Dashboard"),
     "walidata": ("Pemeriksaan", "Sektoral (Walidata)"),
     "pembinadata": ("Pemeriksaan", "Metadata (Pembina Data)"),
     "pembinaspasial": ("Pemeriksaan", "Spasial (Pembina Data)"),
-    "dashboardpublished": ("Penyebarluasan", "Dashboard"),
     "terbuka": ("Penyebarluasan", "Dataset Terbuka"),
     "dcat": ("Penyebarluasan", "DCAT / data.json"),
     "terbatas": ("Penyebarluasan", "Dataset Terbatas"),
@@ -69,7 +64,7 @@ MENU = {
     "document": ("Alat", "Dokumen"),
     "member": ("Alat", "Member"),
     "index": ("Beranda", "Konteks, menu, konfigurasi"),
-    "dashboard": ("Beranda", "Dashboard admin"),
+    "pantau": ("Semua grup", "Dashboard per grup menu (Sekretariat, Perencanaan, Pengumpulan, Pemeriksaan, Penyebarluasan) — live, pemantauan proses"),
     "webgrid_statistik": ("Alat", "Webgrid statistik"),
 }
 
@@ -221,10 +216,7 @@ MVC = {
     },
     "dataset": {"ringkas": "Pemanfaatan: nilai dataset per kecamatan per tahun. detail/{id} → {data:[[kecamatan, nilai tahun...]], column:[tahun...]}; getDetail/{id} metadata; getDetailKelurahan data={id, wilayah_id}; downloadFileXls/{id}.", "cmd": {"getDetailKelurahan": {"wajib": ["data.id", "data.wilayah_id"]}}},
     "pemanfaatan": {"ringkas": "Pemanfaatan + data beranda: chart per tema dari SNAPSHOT JSON statis (registry xml/pemanfaatan.<id domain>.xml; #11158). tema → daftar tema {slug,judul}; data/{tema} → snapshot {tema, widget:[{slug,judul,chart,kolom,baris,sumber}], tahun_aktif, snapshot{dibuat_pada}} — tema beranda = dashboard landing; 404 SnapshotBelumAda bila belum dibangkitkan. bangkitkan (POST, HANYA admin/webmaster, aksi tulis berkas) data={tema: slug|semua} menghitung ulang dengan kebijakan publik. Halaman: /sdi/pemanfaatan/index/{tema}.", "cmd": {"data": {"wajib": ["id (slug tema: beranda|iku|ipm|pe|kemiskinan|tpt|iks|ikli|iklh)"]}, "tema": {"opsional": []}, "bangkitkan": {"opsional": ["tema (slug atau semua; default semua)"]}}},
-    "dashboard": {"ringkas": "Dashboard admin: dataPerTahun, dataSemuaTahun, jumlahDaftarData*Chart, table, table2, getDataDetail data={type, value}, getDatasetKecamatan/{id}, getDatasetKelurahan data={id, kec_id}.", "cmd": {"getDataDetail": {"wajib": ["data.type", "data.value"]}, "getDatasetKelurahan": {"wajib": ["data.id", "data.kec_id"]}}},
-    "dashboardcollecting": {"ringkas": "Dashboard pengumpulan (member).", "cmd": {"getDataDetail": {"wajib": ["data.type", "data.value"]}, "getDatasetKelurahan": {"wajib": ["data.id", "data.kec_id"]}}},
-    "dashboardverval": {"ringkas": "Dashboard pemeriksaan: jumlahDaftarDataStatusChart, table, table2, getDataDetail data={type,value}.", "cmd": {"getDataDetail": {"wajib": ["data.type", "data.value"]}}},
-    "dashboardpublished": {"ringkas": "Dashboard penyebarluasan: dataPerTahun, dataSemuaTahun.", "cmd": {}},
+    "pantau": {"ringkas": "Dashboard per grup menu, dibaca LIVE untuk memantau proses (#11162; registry xml/pantau.<grup>.xml). Grup: sekretariat (HANYA admin/webmaster) | perencanaan | pengumpulan | pemeriksaan | penyebarluasan (member ke atas). data/{grup} → {grup, konteks{opd, opd_nama, opd_terkunci, tahun, tahun_aktif}, bagian:[{judul, ket, widget:[{slug, judul, chart, tier, kolom, baris, catatan, galat?, lazy?}]}], meta{dibuat_pada, durasi_ms}}. Kolom widget: angka/progress = label, jumlah, total, ket, kunci, nada; status = status, jumlah; kolom = label, seri, jumlah; denyut = hari, seri, jumlah; daftar = id, judul, ket. Hanya jumlah & status (semua sifat dihitung, tanpa isi nilai). rinci/{grup}/{slug}?kunci= → daftar baris di balik satu angka (kunci dari kolom kunci widget). wilayahdata + wilayah/{id} = panel nilai per kecamatan/desa (hak sifat biasa). Member ber-penugasan OPD terkunci ke OPD-nya.", "cmd": {"data": {"wajib": ["id (grup: sekretariat|perencanaan|pengumpulan|pemeriksaan|penyebarluasan)"], "opsional": ["query.opd (id OPD; 0 = semua)", "query.tahun"]}, "widget": {"wajib": ["scroll (grup)", "id (slug widget)"], "opsional": ["query.opd", "query.tahun", "query.segar (1 = abaikan cache)"]}, "rinci": {"wajib": ["scroll (grup)", "id (slug widget)", "query.kunci"], "opsional": ["query.opd", "query.tahun"]}, "wilayahdata": {"opsional": ["query.opd", "query.tahun"]}, "wilayah": {"wajib": ["id (daftar_data.id)"], "opsional": ["query.kec (id kecamatan; 0/kosong = per kecamatan)", "query.tahun"]}}},
     "ewalidata": {"ringkas": "e-Walidata BPS: table/{scroll}/0, push/{id} (kirim ke e-Walidata), disable data={id, notes}.", "cmd": {"push": {"wajib": ["id"]}, "disable": {"wajib": ["data.id", "data.notes"]}}},
     "ewalidata_ref_dssd": {"ringkas": "Referensi DSSD: table/{scroll}/0 (data.status), sync, copy data={start,end}.", "cmd": {}},
     "stunting": {"ringkas": "Data stunting BNBA per wilayah: table/{scroll}/{wilayah_id}, getWilayah/{kec_id}, save data={id: wilayah_id, data:[[...kolom fields]]}, saveStatus data={id, status}.", "cmd": {"save": {"wajib": ["data.id", "data.data"]}, "saveStatus": {"wajib": ["data.id", "data.status"]}}},
@@ -240,8 +232,6 @@ MVC = {
     "member": {"ringkas": "Member DB SDI: count/{id}, table/{scroll}/{id}, children/{id}.", "cmd": {}},
     "webgrid_statistik": {"ringkas": "Halaman webgrid statistik (HTML saja).", "cmd": {}},
     "forumdata": {"ringkas": "Forum (HTML saja).", "cmd": {}},
-    "dashboardplanning": {"ringkas": "Dashboard perencanaan (HTML saja).", "cmd": {}},
-    "dashboardsecre": {"ringkas": "Dashboard sekretariat (HTML saja).", "cmd": {}},
 }
 
 # Matriks ubah role di halaman Pengaturan > Role (gov2login member::permission + manual wiki SDI KUKAR)

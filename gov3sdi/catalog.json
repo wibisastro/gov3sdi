@@ -344,405 +344,6 @@
     }
    ]
   },
-  "dashboard": {
-   "auth": "admin",
-   "auth_scope": "ctor",
-   "cmds": {
-    "dataPerTahun": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "dataSemuaTahun": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "jumlahDaftarDataChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "jumlahDaftarDataOpdChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "jumlahDaftarDataStatusChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "jumlahDaftarDataKecChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "jumlahDaftarDataStatusKecChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "table": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "table2": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "getDataDetail": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "type",
-      "value"
-     ],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "getDaftarData": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "getDatasetKecamatan": {
-     "method": "GET",
-     "vars": [
-      "id"
-     ],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "getDatasetKelurahan": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "id",
-      "kec_id"
-     ],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    }
-   }
-  },
-  "dashboardcollecting": {
-   "auth": "member",
-   "auth_scope": "ctor",
-   "cmds": {
-    "jumlahDaftarDataChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "jumlahDaftarDataOpdChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "jumlahDaftarDataKecChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "table": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "getDataDetail": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "type",
-      "value"
-     ],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "getDaftarData": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "getDatasetKecamatan": {
-     "method": "GET",
-     "vars": [
-      "id"
-     ],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "getDatasetKelurahan": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "id",
-      "kec_id"
-     ],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    }
-   }
-  },
-  "dashboardplanning": {
-   "auth": "member",
-   "auth_scope": "ctor",
-   "cmds": {}
-  },
-  "dashboardpublished": {
-   "auth": "member",
-   "auth_scope": "ctor",
-   "cmds": {
-    "dataPerTahun": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "dataSemuaTahun": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    }
-   }
-  },
-  "dashboardsecre": {
-   "auth": "member",
-   "auth_scope": "ctor",
-   "cmds": {}
-  },
-  "dashboardverval": {
-   "auth": "member",
-   "auth_scope": "ctor",
-   "cmds": {
-    "jumlahDaftarDataStatusChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "jumlahDaftarDataStatusKecChart": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "table": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "table2": {
-     "method": "GET",
-     "vars": [],
-     "post": [],
-     "post_data": [],
-     "get": [],
-     "data": [],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    },
-    "getDataDetail": {
-     "method": "POST",
-     "vars": [],
-     "post": [
-      "data"
-     ],
-     "post_data": [],
-     "get": [],
-     "data": [
-      "type",
-      "value"
-     ],
-     "item": [],
-     "upload": false,
-     "download": false,
-     "redirect": false
-    }
-   }
-  },
   "datadelete": {
    "auth": "webmaster",
    "auth_scope": "ctor",
@@ -3963,6 +3564,86 @@
      }
     }
    ]
+  },
+  "pantau": {
+   "auth": "member",
+   "auth_scope": "ctor",
+   "cmds": {
+    "data": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "widget": {
+     "method": "GET",
+     "vars": [
+      "id",
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "segar"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "rinci": {
+     "method": "GET",
+     "vars": [
+      "id",
+      "scroll"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "wilayahdata": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "wilayah": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [
+      "kec"
+     ],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
   },
   "pelatihan": {
    "auth": "member",
