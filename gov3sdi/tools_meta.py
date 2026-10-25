@@ -194,6 +194,21 @@ async def _cari_wilayah(s: UserSession, cari: str) -> dict:
 
 # ------------------------------------------------------------------ konteks (topbar Wilayah / Instansi / Tahun)
 
+async def _instansi_portal(s: UserSession) -> tuple[dict, list]:
+    """Instansi panel framework: akar + satu tingkat anak. Sejak #11183 (SDI) tabel instansi berakar dua — *Bupati* →
+    OPD dan *Kecamatan* → instansi kecamatan — sehingga getUnitKerjaList/0 saja hanya memberi akar. Akar banyak
+    (mode supervisor: registry K/L) tidak ditelusuri agar tidak memanggil puluhan kali."""
+    out = await CLIENT.call(s, "GET", "gov2option/index/getUnitKerjaList/0")
+    akar = _rows(out.get("result"))
+    rows = list(akar)
+    if len(akar) <= 5:
+        for r in akar:
+            if r.get("has_children") and r.get("id") not in (None, ""):
+                anak = await CLIENT.call(s, "GET", f"gov2option/index/getUnitKerjaList/{r['id']}")
+                rows.extend(_rows(anak.get("result")))
+    return out, rows
+
+
 @_reg("sdi_konteks",
       "Konteks sesi portal (menggantikan topbar Wilayah & Instansi + tahun aktif). aksi: "
       "'lihat' | 'daftar_wilayah' (id = induk; default kabupaten portal → kecamatan; id kecamatan → desa/kelurahan) | "
@@ -230,20 +245,18 @@ async def sdi_konteks(ctx: Context, aksi: str = "lihat", id: int | None = None, 
             out = await CLIENT.call(s, "GET", "gov2wilayah/sidepanel/resetWilayah")
             return {"ok": out["ok"], "balasan": out.get("result"), "konteks": await _konteks(s)}
         if aksi == "daftar_instansi":
-            out = await CLIENT.call(s, "GET", "gov2option/index/getUnitKerjaList/0")
-            rows = _rows(out.get("result"))
+            out, rows = await _instansi_portal(s)
             sumber = "gov2option/instansi"
             if not rows:
                 out = await CLIENT.call(s, "GET", f"{APP}/index/portal")
                 rows = _rows(out.get("result"))
-                sumber = "sdi/index/portal (kementerian)"
+                sumber = "sdi/index/portal (instansi)"
             return {"ok": out["ok"], "sumber": sumber, "jumlah": len(rows),
                     "instansi": [{k: r.get(k) for k in ("id", "parent_id", "level", "level_label", "nama", "kode", "portal")} for r in rows]}
         if aksi == "pilih_instansi":
             if id is None:
                 return {"ok": False, "error": "MISSING_VARS", "message": "id instansi/OPD wajib"}
-            out = await CLIENT.call(s, "GET", "gov2option/index/getUnitKerjaList/0")
-            rows = _rows(out.get("result"))
+            out, rows = await _instansi_portal(s)
             if not rows:
                 out = await CLIENT.call(s, "GET", f"{APP}/index/portal")
                 rows = _rows(out.get("result"))

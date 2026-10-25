@@ -417,6 +417,15 @@ class KB:
                         unknown = True
                     elif v in [_norm(x) for x in want]:
                         ok = False
+                elif key in ("opd_portal_awalan", "opd_portal_bukan_awalan"):
+                    # slug instansi kecamatan berawalan 'kec-' (#11183)
+                    v = k.get("opd_portal")
+                    if v is None:
+                        unknown = True
+                    else:
+                        kena = any(str(v).startswith(_norm(x)) for x in want)
+                        if kena != (key == "opd_portal_awalan"):
+                            ok = False
             if ok and not unknown:
                 cocok.append(p)
             elif ok:
