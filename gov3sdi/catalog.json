@@ -2,11 +2,6 @@
  "_generated_from": "/home/developer/sdi/aplikasi/sdi-staging",
  "app": "sdi",
  "mvc": {
-  "analisis": {
-   "auth": "public",
-   "auth_scope": "ctor",
-   "cmds": {}
-  },
   "apidata": {
    "auth": "public",
    "auth_scope": "none",
@@ -1660,8 +1655,22 @@
   },
   "index": {
    "auth": "public",
-   "auth_scope": "index",
+   "auth_scope": "none",
    "cmds": {
+    "tema": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
     "breadcrumb": {
      "method": "GET",
      "vars": [],
@@ -4096,6 +4105,38 @@
      "placeholder": "Pilih tanggal pelatihan"
     }
    ]
+  },
+  "pemanfaatan": {
+   "auth": "public",
+   "auth_scope": "ctor",
+   "cmds": {
+    "data": {
+     "method": "GET",
+     "vars": [
+      "id"
+     ],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    },
+    "tema": {
+     "method": "GET",
+     "vars": [],
+     "post": [],
+     "post_data": [],
+     "get": [],
+     "data": [],
+     "item": [],
+     "upload": false,
+     "download": false,
+     "redirect": false
+    }
+   }
   },
   "pembinadata": {
    "auth": "admin",
