@@ -1,11 +1,18 @@
 ---
 name: sdi_produsen_entri
-description: Produsen Data (member/admin OPD) mengentri nilai daftar data per kecamatan/desa dari prompt atau berkas Excel tanpa membuka portal, lalu Hitung Rekap dan Snapshot agar nilai tampil terbarui — narasi wiki INPUT DATA - MEMBER/ADMIN OPD|WILAYAH dan HITUNG REKAP - SNAPSHOT.
+description: Produsen Data (member/admin OPD) mengentri nilai daftar data per desa (atau operator kecamatan: data tingkat kecamatan langsung di kecamatannya) dari prompt atau berkas Excel tanpa membuka portal, lalu Hitung Rekap dan Snapshot agar nilai tampil terbarui — narasi wiki INPUT DATA - MEMBER/ADMIN OPD|WILAYAH dan HITUNG REKAP - SNAPSHOT.
 ---
 # sdi_produsen_entri
 
 Prasyarat: `sdi_whoami` → role `member` dengan `konteks.instansi` terisi (OPD penugasan = Produsen Data). Admin/webmaster: halaman portal read-only; tool tetap bisa dipakai untuk pengujian tetapi mengembalikan `peringatan_role` — tampilkan isinya lalu dialog `question` (Pola A `sdi_mulai`): `header="Konfirmasi uji"`, opsi `Ya, tetap simpan` / `Batal`. Tanpa OPD → minta admin menugaskan (skill sdi_webmaster_role / `sdi_penugasan jenis=opd`).
 Aturan dialog: lanjut hanya bila jawaban **persis** label `Ya, …`; jawaban bebas → tanya ulang; dialog ditutup/gagal → batal. Tanpa tool `question` → opsi bernomor lewat teks.
+
+## Operator kecamatan (#11183) — cek dulu
+Bila `sdi_konteks aksi=lihat` mengembalikan `wilayah_kunci` (akun ditugaskan ke instansi kecamatan, slug `kec-*`, persona *Produsen Data Kecamatan*):
+- Isi **langsung di kecamatan**: `wilayah_id = wilayah_kunci.id`, bukan desa. Jangan menawarkan pilihan desa atau kecamatan lain (portal mengunci; id lain → `WILAYAH_BUKAN_KELURAHAN`).
+- Baris yang tersedia hanya data *Tingkat Produsen Nilai = Kecamatan*: dataset bersama (pengampu OPD, mis. Tapem) dan data khas kecamatannya.
+- Langkah 3–5 di bawah sama; di dialog konfirmasi sebut "Kecamatan <nama> (<id>)". Lewati langkah 6 (rekap kecamatan tidak berlaku untuk data tingkat kecamatan; rekap kabupaten oleh pengampu).
+- Setelah simpan: yang menelaah **admin kecamatan** (Walidata Pendukung kecamatan), lalu Walidata Daerah — bukan pengampu.
 
 ## Entri (narasi INPUT DATA: listbox Kecamatan → Kelurahan → Edit Webgrid → isi kolom Angka → Simpan)
 1. Desa/kelurahan: `sdi_konteks aksi=cari_wilayah cari=<nama desa>` → pastikan `level_label` = kelurahan; simpan `id`. Bila pengguna menyebut kecamatan saja: `daftar_wilayah id=<kec_id>` lalu dialog pilih desa (Pola B): label `<nama desa> (<id>)`, description = level_label; `cari_wilayah` > 1 hasil → dialog yang sama (maks ±8, lebih → minta nama lebih spesifik).

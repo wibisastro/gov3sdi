@@ -273,6 +273,13 @@ class KB:
             if p is None:
                 return "tidak_diketahui", ""
             return ("terpenuhi", p) if p not in [_norm(x) for x in (nilai or [])] else ("tidak", f"OPD {p} termasuk {nilai}")
+        if nama == "opd_portal_awalan":
+            # instansi kecamatan berslug 'kec-*' (#11183)
+            p = k.get("opd_portal")
+            if p is None:
+                return "tidak_diketahui", ""
+            ok = any(str(p).startswith(_norm(x)) for x in (nilai if isinstance(nilai, list) else [nilai]))
+            return ("terpenuhi", p) if ok else ("tidak", f"OPD {p} bukan instansi berawalan {nilai}")
         if nama == "wilayah_level":
             v = k.get("wilayah_level")
             if v is None:
@@ -359,7 +366,7 @@ class KB:
 
     @staticmethod
     def _cara_key(cek: str | None) -> str:
-        m = {"role_min": "role", "role_in": "role", "halaman_role": "role", "opd_portal_in": "opd_portal", "opd_portal_bukan": "opd_portal", "type_in": "type", "jenis_in": "jenis", "jenis_bukan": "jenis", "status_bukan": "status", "tagging_wilayah_cocok": "tagging_wilayah"}
+        m = {"role_min": "role", "role_in": "role", "halaman_role": "role", "opd_portal_in": "opd_portal", "opd_portal_bukan": "opd_portal", "opd_portal_awalan": "opd_portal", "type_in": "type", "jenis_in": "jenis", "jenis_bukan": "jenis", "status_bukan": "status", "tagging_wilayah_cocok": "tagging_wilayah"}
         return m.get(cek or "", cek or "")
 
     # ------------------------------------------------------------------ error

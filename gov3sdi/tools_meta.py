@@ -379,7 +379,8 @@ async def sdi_role(ctx: Context, aksi: str, role: str | None = None, scroll: int
 
 @_reg("sdi_produsen_entri",
       "Entri nilai data oleh Produsen Data untuk satu desa/kelurahan (meniru webgrid Pengumpulan > Per Wilayah). "
-      "wilayah_id = id desa/kelurahan (cari via sdi_konteks daftar_wilayah/cari_wilayah); nilai = [{id: daftar_data_id, nilai: angka} | {nama: 'nama daftar data', nilai}]. "
+      "wilayah_id = id desa/kelurahan (cari via sdi_konteks daftar_wilayah/cari_wilayah); operator kecamatan (penugasan instansi kecamatan) memakai id kecamatannya "
+      "sendiri untuk data Tingkat Produsen Nilai = kecamatan. nilai = [{id: daftar_data_id, nilai: angka} | {nama: 'nama daftar data', nilai}]. "
       "Hanya baris type 'angka' yang disimpan; baris 'formula' dihitung server; data yang sudah approved tidak ditimpa portal. "
       "cek_saja=true → hanya mencocokkan & menampilkan rencana tanpa menyimpan. OPD mengikuti konteks/penugasan sesi. "
       "Halaman portal hanya memberi izin tulis kepada member ber-OPD (Produsen Data); untuk admin/webmaster tool tetap jalan tetapi mengembalikan "
@@ -393,8 +394,17 @@ async def sdi_produsen_entri(ctx: Context, wilayah_id: int, nilai: list[dict[str
             peringatan = (f"role sesi '{role_sesi}': halaman Pengumpulan > Per Wilayah portal read-only untuk admin/webmaster (getPermissionCrud); "
                           "entri adalah tugas Produsen Data (member ber-OPD). Tool tetap mengirim save (aturan halaman dilompati) — pastikan pengguna sadar.")
         w = await _wilayah(s, wilayah_id)
-        if (w.get("level_label") or "").lower() not in ("kelurahan", "desa"):
-            return {"ok": False, "error": "WILAYAH_BUKAN_KELURAHAN", "message": f"wilayah {w.get('nama')} level {w.get('level_label')} — entri hanya di desa/kelurahan", "wilayah": w}
+        lvl = (w.get("level_label") or "").lower()
+        if lvl not in ("kelurahan", "desa"):
+            # #11183: operator kecamatan (penugasan ke instansi kecamatan) mengisi data tingkat kecamatan langsung di
+            # kecamatannya — portal mengirim wilayah_kunci di konteks; level lain tetap hanya desa/kelurahan.
+            kunci = None
+            if lvl == "kecamatan":
+                kunci = ((await _konteks(s)).get("wilayah_kunci") or {}).get("id")
+            if not kunci or str(kunci) != str(w.get("id")):
+                return {"ok": False, "error": "WILAYAH_BUKAN_KELURAHAN",
+                        "message": f"wilayah {w.get('nama')} level {w.get('level_label')} — entri hanya di desa/kelurahan; nilai kecamatan hanya diisi "
+                                   "operator kecamatan di kecamatan penugasannya (data Tingkat Produsen Nilai = kecamatan)", "wilayah": w}
         grid = await CLIENT.call(s, "GET", f"{APP}/produsendata/webgridData/{int(wilayah_id)}")
         rows = grid.get("result") if isinstance(grid.get("result"), list) else []
         if not rows:
