@@ -190,17 +190,17 @@ MVC = {
         },
     },
     "walidata": {
-        "ringkas": "Pemeriksaan sektoral oleh Walidata (admin). table/{scroll}/{wilayah_id} → baris berisi id, opd_id, nama, status, nilai, wilayah_id, wilayah_level, wilayah_parent_id, penelaah_id, penelaah, penelaah_nama, detail_telaah. Telaah: POST approvalKabupaten|approvalKecamatan|approvalKelurahan data={item: <baris table>, review: 'approved'|'rejected', notes}. history/{id} = riwayat telaah wilayah aktif; getApproval data={item:{id, wilayah_id, wilayah_level}}.",
+        "ringkas": "Pemeriksaan sektoral oleh Walidata (admin). table/{scroll}/{wilayah_id} → baris berisi id, opd_id, nama, status, nilai, wilayah_id, wilayah_level, wilayah_parent_id, penelaah_id, penelaah, penelaah_nama, detail_telaah. Telaah: POST approvalKabupaten|approvalKecamatan|approvalKelurahan data={item: <baris table>, review: 'approved'|'rejected', notes} — sejak #11193 satu keputusan disimpan sekali di level item.wilayah_id dan diwariskan ke wilayah bawah; level & penelaah ditentukan server dari wilayah & sesi (tiga cmd = jalur sama); keputusan kabupaten mencabut keputusan jenjang sama di bawahnya. history/{id} = keputusan yang berlaku di wilayah aktif & induknya (kolom jenjang, tingkat); getApproval data={item:{id, wilayah_id}}.",
         "cmd": {
-            "approvalKabupaten": {"ringkas": "Telaah level kabupaten (semua wilayah).", "wajib": ["data.item", "data.review", "data.notes"]},
-            "approvalKecamatan": {"ringkas": "Telaah level kecamatan (item.wilayah_id = kec).", "wajib": ["data.item", "data.review", "data.notes"]},
-            "approvalKelurahan": {"ringkas": "Telaah level kelurahan (item.wilayah_id, wilayah_level, wilayah_parent_id).", "wajib": ["data.item", "data.review", "data.notes"]},
+            "approvalKabupaten": {"ringkas": "Telaah level kabupaten (berlaku ke semua wilayah; mencabut keputusan jenjang sama di kecamatan/desa).", "wajib": ["data.item", "data.review", "data.notes"]},
+            "approvalKecamatan": {"ringkas": "Telaah level kecamatan (item.wilayah_id = kec; berlaku ke desanya; semua kecamatan diputus → promosi ke kabupaten).", "wajib": ["data.item", "data.review", "data.notes"]},
+            "approvalKelurahan": {"ringkas": "Telaah satu desa (item.wilayah_id; semua desa satu kecamatan diputus → promosi ke kecamatan).", "wajib": ["data.item", "data.review", "data.notes"]},
             "getApproval": {"wajib": ["data.item"]},
             "history": {"wajib": ["id"]},
         },
     },
     "pembinadata": {
-        "ringkas": "Telaah metadata oleh Pembina Data (admin ber-tagging OPD bps/bappeda). table/{scroll}/0 → baris {id, opd_id, nama, jenis, opd, satuan, status, ...}. approval data={item:{id, nama, opd_id}, type:'approved'|'rejected', note} (note wajib berisi alasan). history/{id}; getColumnTelaah data=[{id, opd_id}].",
+        "ringkas": "Telaah metadata oleh Pembina Data (admin ber-tagging OPD bps/bappeda). table/{scroll}/0 → baris {id, opd_id, nama, jenis, opd, satuan, status, approval, approval_note, detail_telaah, ...}. Keputusan = tabel telaah jenjang pembina tingkat kabupaten (#11193). Tombol UI: getApproval + approvalKabupaten data={item:{id, nama}, review:'approved'|'advise'|'rejected', notes}; cmd lama approval data={item:{id, nama, opd_id}, type, note} tetap diterima (diteruskan ke jalur sama; catatan wajib bila rejected). history/{id}; getColumnTelaah data=[{id}].",
         "cmd": {"approval": {"wajib": ["data.item", "data.type", "data.note"]}, "getColumnTelaah": {"wajib": ["data"]}},
     },
     "pembinaspasial": {"ringkas": "Telaah data spasial dua tahap (Narasi PENELAHAAN SPASIAL): Admin Pendukung = admin ber-tagging OPD Dinas Pertanahan & Penataan Ruang, lalu Admin Global = diskominfo. table/{scroll}/{wilayah_id}; cek peta via index/downloadFileKml/{id} atau apispatial; payload approval sama dengan walidata (approvalKabupaten/Kecamatan/Kelurahan data={item, review, notes}); history/{id}. Tool komposit: sdi_walidata_telaah jenis=spasial.", "cmd": {"approvalKabupaten": {"wajib": ["data.item", "data.review", "data.notes"]}, "approvalKecamatan": {"wajib": ["data.item", "data.review", "data.notes"]}, "approvalKelurahan": {"wajib": ["data.item", "data.review", "data.notes"]}}},
