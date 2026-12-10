@@ -120,3 +120,17 @@ Deploy: `berkas pemasangan (tidak disertakan)` (env contoh, systemd, Dockerfile 
 * Sama seperti lebah-user mode `trust-header`: `X-Gov3-User` dipercaya karena oauth2-proxy menimpa
   `X-Forwarded-Email`; pengguna ber-shell di container bersama bisa memalsukan header untuk sesama pengguna
   portal (tertutup penuh hanya oleh sandbox per user).
+
+## Lisensi dan status karya
+
+Hak Cipta (c) 2026 Wibisono Sastrodiwiryo (Cyber Gov Labs). Program ini dilindungi Undang-Undang
+Nomor 28 Tahun 2014 tentang Hak Cipta dan diberikan di bawah **GNU AGPL-3.0** (lihat `LICENSE`).
+
+Repositori ini adalah mirror publik dengan riwayat commit sebagai bukti penciptaan dan kronologi
+pengerjaan karya (keperluan hak cipta). Komponen kueri (`gov3sdi_kueri`) dan berkas pemasangan
+(`deploy/`) sengaja tidak disertakan dalam rilis publik.
+
+- **Pencipta / pemegang hak cipta:** Wibisono Sastrodiwiryo (Cyber Gov Labs).
+- **Kontribusi agen** (tercatat sebagai author commit): `gov3code`, `Agen Sandbox`, `Agen Pesut`.
+- Sebagian pengerjaan dibantu asisten AI; tercatat pada trailer `Co-Authored-By` di commit terkait.
+  Perumusan arsitektur, keputusan desain, dan pertanggungjawaban hasil ada pada pencipta.
